@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eswar Techno Solutions — Our Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+       HEADER CSS + HTML (inline from header.html)
+  ============================================================ -->
+  <style>
+    :root {
+      --ets-navy: #0b2545;
+      --ets-gold: #b6892f;
+      --ets-green: #2e6b4e;
+      --ets-green-dark: #234f39;
+      --ets-text-muted: #565c66;
+      --ets-border: #e9eaed;
+      --ets-font: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      --ets-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .ets-header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 80px;
+      background: #ffffff;
+      z-index: 1000;
+      font-family: var(--ets-font);
+      box-shadow: 0 0 0 rgba(11,37,69,0);
+      transition: height 0.3s var(--ets-ease), box-shadow 0.3s var(--ets-ease);
+    }
+    .ets-header.is-scrolled {
+      height: 64px;
+      box-shadow: 0 4px 18px rgba(11,37,69,0.08);
+    }
+    .ets-header__spacer { height: 80px; }
+    .ets-header__inner {
+      max-width: 1440px; height: 100%;
+      margin: 0 auto; padding: 0 6vw;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ets-header__brand {
+      display: flex; align-items: center;
+      opacity: 0;
+      animation: etsFadeIn 0.7s var(--ets-ease) 0.15s forwards;
+    }
+    .ets-header__logo { height: 42px; transition: height 0.3s var(--ets-ease); }
+    .ets-header.is-scrolled .ets-header__logo { height: 34px; }
+
+    @keyframes etsFadeIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .ets-header__nav { display: flex; align-items: center; gap: 40px; }
+    .ets-header__menu {
+      list-style: none; display: flex; align-items: center; gap: 32px; margin: 0; padding: 0;
+    }
+    .ets-header__menu li { opacity: 0; animation: etsFadeIn 0.6s var(--ets-ease) forwards; }
+    .ets-header__menu li:nth-child(1) { animation-delay: 0.20s; }
+    .ets-header__menu li:nth-child(2) { animation-delay: 0.26s; }
+    .ets-header__menu li:nth-child(3) { animation-delay: 0.32s; }
+    .ets-header__menu li:nth-child(4) { animation-delay: 0.38s; }
+    .ets-header__menu li:nth-child(5) { animation-delay: 0.44s; }
+    .ets-header__menu li:nth-child(6) { animation-delay: 0.50s; }
+
+    .ets-header__link {
+      position: relative; display: inline-block;
+      color: var(--ets-navy); text-decoration: none;
+      font-size: 14.5px; font-weight: 500; letter-spacing: 0.2px;
+      padding: 8px 2px; overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.3s var(--ets-ease);
+    }
+    .ets-header__link::after {
+      content: ""; position: absolute;
+      left: 0; bottom: 4px; width: 100%; height: 2px;
+      background: var(--ets-gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ets-ease);
+    }
+    .ets-header__link:hover, .ets-header__link.is-active { color: var(--ets-green); }
+    .ets-header__link:hover::after, .ets-header__link.is-active::after { transform: scaleX(1); }
+
+    .ets-header__link, .ets-header__cta {
+      position: relative; transform: scale(1); will-change: transform;
+    }
+    .ets-header__link.is-popping, .ets-header__cta.is-popping {
+      animation: etsPop 0.42s var(--ets-ease);
+    }
+    @keyframes etsPop {
+      0%  { transform: scale(1); }
+      35% { transform: scale(0.92); }
+      65% { transform: scale(1.06); }
+      100%{ transform: scale(1); }
+    }
+    .ets-ripple {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: rgba(46,107,78,0.28); transform: scale(0);
+      animation: etsRipple 0.6s var(--ets-ease) forwards;
+    }
+    .ets-header__cta .ets-ripple { background: rgba(255,255,255,0.45); }
+    @keyframes etsRipple { to { transform: scale(1); opacity: 0; } }
+
+    .ets-header__cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--ets-green); color: #ffffff;
+      font-family: var(--ets-font); font-weight: 600; font-size: 13.5px;
+      letter-spacing: 0.6px; text-decoration: none;
+      padding: 12px 26px; border-radius: 4px; overflow: hidden;
+      opacity: 0;
+      animation: etsFadeIn 0.6s var(--ets-ease) 0.62s forwards;
+      transition: background 0.3s var(--ets-ease), transform 0.3s var(--ets-ease), box-shadow 0.3s var(--ets-ease);
+    }
+    .ets-header__cta:hover {
+      background: var(--ets-green-dark); transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(46,107,78,0.3);
+    }
+    .ets-header__cta:active { transform: translateY(-1px) scale(0.97); }
+
+    /*.ets-dropdown { position: relative; }
+    .ets-dropdown__trigger { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .ets-dropdown__arrow {
+      display: inline-block; width: 14px; height: 14px;
+      background: currentColor; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transition: transform 0.35s var(--ets-ease); opacity: 0.7;
+    }
+    .ets-dropdown.is-open .ets-dropdown__arrow { transform: rotate(180deg); }
+    .ets-dropdown__menu {
+      position: absolute; top: calc(100% + 12px); left: 0; min-width: 240px;
+      background: #ffffff; border-radius: 8px;
+      box-shadow: 0 8px 28px rgba(11,37,69,0.12);
+      padding: 8px 0; list-style: none; margin: 0;
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity 0.3s var(--ets-ease), visibility 0.3s var(--ets-ease), transform 0.3s var(--ets-ease);
+      z-index: 1001; pointer-events: none;
+    }
+    .ets-dropdown.is-open .ets-dropdown__menu {
+      opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+    }
+    .ets-dropdown__item { list-style: none; }
+    .ets-dropdown__link {
+      display: block; padding: 12px 20px; color: var(--ets-navy); text-decoration: none;
+      font-size: 14.5px; font-weight: 500; letter-spacing: 0.2px;
+      transition: background-color 0.3s var(--ets-ease), color 0.3s var(--ets-ease);
+    }
+    .ets-dropdown__link:hover { background-color: #f5f5f7; color: var(--ets-green); }
+
+    @media (min-width: 861px) {
+      .ets-dropdown:hover .ets-dropdown__menu {
+        opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+      }
+      .ets-dropdown:hover .ets-dropdown__arrow { transform: rotate(180deg); }
+    }*/
+
+    .ets-header__burger {
+      display: none; width: 40px; height: 40px;
+      border: none; background: transparent; cursor: pointer;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; padding: 0;
+    }
+    .ets-header__burger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--ets-navy); border-radius: 2px;
+      transition: transform 0.3s var(--ets-ease), opacity 0.3s var(--ets-ease), background 0.3s var(--ets-ease);
+    }
+    .ets-header__burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); background: var(--ets-green); }
+    .ets-header__burger.is-open span:nth-child(2) { opacity: 0; }
+    .ets-header__burger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); background: var(--ets-green); }
+
+    @media (max-width: 1100px) {
+      .ets-header__menu { gap: 22px; }
+      .ets-header__nav { gap: 24px; }
+      .ets-header__inner { padding: 0 4vw; }
+    }
+    @media (max-width: 860px) {
+      .ets-header__burger { display: flex; }
+      .ets-header__nav {
+        position: fixed; top: 80px; left: 0; width: 100%;
+        background: #ffffff; flex-direction: column; align-items: flex-start;
+        gap: 0; padding: 8px 6vw 28px;
+        box-shadow: 0 12px 24px rgba(11,37,69,0.08);
+        transform-origin: top; transform: scaleY(0); opacity: 0;
+        max-height: 0; overflow: hidden;
+        transition: transform 0.35s var(--ets-ease), opacity 0.3s var(--ets-ease), max-height 0.35s var(--ets-ease);
+      }
+      .ets-header.is-scrolled .ets-header__nav { top: 64px; }
+      .ets-header__nav.is-open { transform: scaleY(1); opacity: 1; max-height: 520px; overflow-y: auto; }
+      .ets-header__menu { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
+      .ets-header__menu li { width: 100%; opacity: 1; animation: none; }
+      .ets-header__link { width: 100%; padding: 14px 4px; font-size: 15.5px; border-bottom: 1px solid var(--ets-border); }
+      .ets-header__link::after { bottom: 12px; }
+      .ets-header__cta { margin-top: 18px; width: 100%; opacity: 1; animation: none; padding: 14px 26px; }
+      .ets-dropdown__trigger { width: 100%; justify-content: space-between; padding: 14px 4px; border-bottom: 1px solid var(--ets-border); }
+      .ets-dropdown__menu {
+        position: static; width: 100%; background: #f9f9fb;
+        box-shadow: none; border-radius: 0; padding: 0;
+        opacity: 0; visibility: hidden; max-height: 0; overflow: hidden;
+        transition: opacity 0.3s var(--ets-ease), max-height 0.35s var(--ets-ease);
+        transform: none;
+      }
+      .ets-dropdown.is-open .ets-dropdown__menu { opacity: 1; visibility: visible; max-height: 200px; overflow-y: auto; }
+      .ets-dropdown__link { padding: 12px 4px 12px 20px; border-bottom: 1px solid rgba(11,37,69,0.05); font-size: 14.5px; }
+      .ets-dropdown__arrow { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ets-header, .ets-header__brand, .ets-header__menu li,
+      .ets-header__cta, .ets-header__link, .ets-header__nav,
+      .ets-header__burger span, .ets-dropdown__menu, .ets-dropdown__arrow {
+        animation: none !important; transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- ============================================================
+       PAGE CSS
+  ============================================================ -->
+  <style>
+    /* ---- Reset ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Poppins', sans-serif;
+      background: #060e1a;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Background ---- */
+    #bg-layer {
+      position: fixed;
+      inset: 0; z-index: 0;
+    }
+    #bg-image {
+      position: absolute; inset: -8%;
+      background: url('background.png') center/cover no-repeat;
+      animation: bgZoom 28s ease-in-out infinite alternate;
+    }
+    @keyframes bgZoom {
+      0%   { transform: scale(1.06) translate(0,0); }
+      100% { transform: scale(1.14) translate(-2%,-1%); }
+    }
+    #bg-overlay {
+      position: absolute; inset: 0;
+      background: rgba(4, 9, 20, 0.78);
+    }
+
+    /* Subtle ambient blobs — no gradients, just dark tinted circles */
+    #bg-blobs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(90px);
+      animation: blobPulse 10s ease-in-out infinite;
+    }
+    .blob-tech {
+      width: 500px; height: 500px; left: -8%; top: 15%;
+      background: rgba(13, 90, 200, 0.18);
+      animation-delay: 0s;
+    }
+    .blob-pack {
+      width: 500px; height: 500px; right: -8%; top: 15%;
+      background: rgba(16, 150, 100, 0.18);
+      animation-delay: 2s;
+    }
+    @keyframes blobPulse {
+      0%,100% { opacity: 0.6; transform: scale(0.95); }
+      50%      { opacity: 1;   transform: scale(1.08); }
+    }
+
+    /* Particle canvas */
+    #particle-canvas {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    }
+
+    /* ---- Page layout ---- */
+    #page {
+      position: relative; z-index: 10;
+      min-height: calc(100vh - 80px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 60px 24px 80px;
+    }
+
+    /* ---- Headline ---- */
+    #headline {
+      text-align: center;
+      margin-bottom: 52px;
+      opacity: 0; transform: translateY(28px);
+      animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 14px;
+    }
+    #headline h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+    #headline p {
+      font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+    .divider {
+      width: 48px; height: 2px;
+      background: rgba(255,255,255,0.2);
+      margin: 22px auto 0;
+    }
+
+    /* ---- Cards grid ---- */
+    #cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* ---- Card base ---- */
+    .service-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column;
+      cursor: pointer;
+      opacity: 0; transform: translateY(40px);
+      transition:
+        transform 0.55s cubic-bezier(0.16,1,0.3,1),
+        box-shadow 0.55s cubic-bezier(0.16,1,0.3,1),
+        border-color 0.35s ease,
+        background 0.35s ease,
+        opacity 0.55s ease;
+      will-change: transform;
+      animation: cardFloat 6s ease-in-out infinite;
+    }
+    .service-card.revealed { opacity: 1; transform: translateY(0); }
+
+    .card-tech { animation-delay: 0s; }
+    .card-pack { animation-delay: 1.2s; }
+
+    @keyframes cardFloat {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+
+    /* Hover — tech */
+    .card-tech:hover {
+      border-color: rgba(13,100,220,0.55);
+      background: rgba(13,100,220,0.10);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(13,100,220,0.3);
+      transform: translateY(-13px) !important;
+      animation-play-state: paused;
+    }
+    /* Hover — pack */
+    .card-pack:hover {
+      border-color: rgba(16,160,100,0.55);
+      background: rgba(16,160,100,0.10);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 0 0 1px rgba(16,160,100,0.3);
+      transform: translateY(-13px) !important;
+      animation-play-state: paused;
+    }
+
+    /* Shimmer sweep */
+    .card-shimmer {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(108deg, transparent 40%, rgba(255,255,255,0.055) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 0.75s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover .card-shimmer { transform: translateX(100%); }
+
+    /* Card Image */
+    .card-image-wrap {
+      width: 100%; height: 210px; overflow: hidden; position: relative;
+    }
+    .card-image-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    }
+    .service-card:hover .card-image-wrap img { transform: scale(1.06); }
+    .card-image-wrap::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 45%, rgba(4,9,20,0.65) 100%);
+    }
+
+    /* Card body */
+    .card-body { padding: 26px 26px 0; position: relative; z-index: 3; }
+
+    .card-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; padding: 5px 13px; border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .card-tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      animation: dotPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.65); }
+    }
+
+    /* Tech tag — solid blue tint */
+    .card-tech .card-tag {
+      background: rgba(13,100,220,0.18);
+      border: 1px solid rgba(13,100,220,0.35);
+      color: #90bbff;
+    }
+    .card-tech .card-tag-dot { background: #4d96ff; }
+
+    /* Pack tag — solid green tint */
+    .card-pack .card-tag {
+      background: rgba(16,160,100,0.18);
+      border: 1px solid rgba(16,160,100,0.35);
+      color: #72e2b6;
+    }
+    .card-pack .card-tag-dot { background: #3ecf8e; }
+
+    .card-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 11px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .card-desc {
+      font-size: 0.875rem; font-weight: 300;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.78;
+    }
+
+    .card-footer { padding: 22px 26px 26px; position: relative; z-index: 3; }
+
+    /* ---- Explore Button ---- */
+    .btn-explore {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 14px 24px;
+      border-radius: 10px; border: 1px solid transparent;
+      font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 500;
+      letter-spacing: 0.04em; cursor: pointer; overflow: hidden;
+      color: #ffffff; outline: none;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
+    }
+
+    /* Solid button fills — no gradient */
+    .btn-tech {
+      background: #1565c0;
+      border-color: #1976d2;
+      box-shadow: 0 4px 20px rgba(21,101,192,0.35);
+    }
+    .btn-tech:hover {
+      background: #1976d2;
+      box-shadow: 0 8px 32px rgba(21,101,192,0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-pack {
+      background: #1b7a50;
+      border-color: #2e8f62;
+      box-shadow: 0 4px 20px rgba(27,122,80,0.35);
+    }
+    .btn-pack:hover {
+      background: #2e8f62;
+      box-shadow: 0 8px 32px rgba(27,122,80,0.55);
+      transform: translateY(-2px);
+    }
+
+    /* Ripple */
+    .btn-ripple {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      background: rgba(255,255,255,0.25);
+      width: 0; height: 0; opacity: 0;
+      transform: translate(-50%,-50%);
+    }
+
+    .btn-text { position: relative; z-index: 1; color: #fff; }
+    .btn-icon {
+      position: relative; z-index: 1;
+      display: flex; align-items: center;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .btn-explore:hover .btn-icon { transform: translateX(5px); }
+
+    /* ---- Transition overlay (swirl only) ---- */
+    #swirl-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none; opacity: 0;
+      display: none; /* hidden by default — JS shows it */
+    }
+    #swirl-canvas { position: absolute; inset: 0; }
+
+    /* ---- Animations ---- */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 780px) {
+      #cards-grid { grid-template-columns: 1fr; max-width: 460px; gap: 18px; }
+      #headline h1 { font-size: 2.2rem; }
+      .card-image-wrap { height: 175px; }
+    }
+    @media (max-width: 460px) {
+      #page { padding: 40px 14px 64px; }
+      .card-body { padding: 18px 18px 0; }
+      .card-footer { padding: 16px 18px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+
+  <!-- ============================================================
+       FOOTER CSS (inline from footer.html)
+  ============================================================ -->
+  <style>
+    .ets-footer {
+      --ets-bg: #2b2b2b;
+      --ets-text: #ffffff;
+      --ets-text-muted: rgba(255,255,255,0.68);
+      --ets-accent: #2e6b4e;
+      --ets-border: rgba(255,255,255,0.12);
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      background: var(--ets-bg);
+      color: var(--ets-text);
+      padding: 72px 8vw 0;
+      position: relative; z-index: 10;
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.65,0,0.35,1), transform 0.9s cubic-bezier(0.65,0,0.35,1);
+    }
+    .ets-footer.is-visible { opacity: 1; transform: translateY(0); }
+    .ets-footer * { box-sizing: border-box; }
+    .ets-footer__top {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 48px; padding-bottom: 56px;
+    }
+    .ets-footer__col { min-width: 0; }
+    .ets-footer__logo { height: 40px; margin-bottom: 20px; }
+    .ets-footer__desc { font-size: 14.5px; line-height: 1.75; color: var(--ets-text-muted); max-width: 340px; }
+    .ets-footer__heading {
+      font-size: 16px; font-weight: 600; letter-spacing: 0.3px;
+      margin-bottom: 22px; position: relative; padding-bottom: 12px;
+    }
+    .ets-footer__heading::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 32px; height: 2px; background: var(--ets-accent);
+    }
+    .ets-footer__links { list-style: none; padding: 0; margin: 0; }
+    .ets-footer__links li { margin-bottom: 13px; }
+    .ets-footer__links a {
+      color: var(--ets-text-muted); text-decoration: none;
+      font-size: 14.5px; display: inline-block;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+    .ets-footer__links a:hover { color: var(--ets-accent); transform: translateX(6px); }
+    .ets-footer__contact { list-style: none; padding: 0; margin: 0; }
+    .ets-footer__contact li {
+      display: flex; align-items: flex-start; gap: 12px;
+      margin-bottom: 16px; font-size: 14.5px; color: var(--ets-text-muted); line-height: 1.5;
+    }
+    .ets-footer__contact svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--ets-accent); margin-top: 1px; }
+    .ets-footer__divider { border: none; border-top: 1px solid var(--ets-border); margin: 0; }
+    .ets-footer__bottom-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; padding: 26px 0;
+    }
+    .ets-footer__copyright { font-size: 13.5px; color: var(--ets-text-muted); }
+    .ets-footer__social { display: flex; gap: 14px; }
+    .ets-footer__social-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--ets-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ets-text); text-decoration: none;
+      transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    .ets-footer__social-icon svg { width: 17px; height: 17px; }
+    .ets-footer__social-icon:hover {
+      background: var(--ets-accent); border-color: var(--ets-accent); color: #fff; transform: translateY(-4px);
+    }
+    @media (max-width: 900px) { .ets-footer__top { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+    @media (max-width: 560px) {
+      .ets-footer { padding: 56px 7vw 0; }
+      .ets-footer__top { grid-template-columns: 1fr; gap: 36px; }
+      .ets-footer__bottom-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ets-footer { opacity: 1; transform: none; transition: none; }
+      .ets-footer__links a, .ets-footer__social-icon { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="ets-header" id="ets-header">
+    <div class="ets-header__inner">
+      <a href="index.html" class="ets-header__brand" id="ets-brand">
+        <img src="images/logo.png" alt="Eswar Techno Solutions logo" class="ets-header__logo">
+      </a>
+      <nav class="ets-header__nav" id="ets-nav">
+        <ul class="ets-header__menu">
+          <li><a href="index.html" class="ets-header__link">Home</a></li>
+          <li><a href="about.html" class="ets-header__link">About Us</a></li>
+          <li class="ets-dropdown" id="ets-services-dropdown">
+            <a href="../serviceindex.html" class="ets-header__link ets-dropdown__trigger is-active" id="ets-dropdown-trigger">
+              <span>Services</span>
+              <span class="ets-dropdown__arrow"></span>
+            </a>
+           <!-- <ul class="ets-dropdown__menu" id="ets-dropdown-menu">
+              <li class="ets-dropdown__item"><a href="/service/techservice.html" class="ets-dropdown__link">Technology Solutions</a></li>
+              <li class="ets-dropdown__item"><a href="/service/packservice.html" class="ets-dropdown__link">Packaging Solutions</a></li>
+            </ul>-->
+          </li>
+          <li><a href="products.html" class="ets-header__link">products</a></li>
+          <li><a href="carrers.html" class="ets-header__link">Careers</a></li>
+          <li><a href="contact.html" class="ets-header__link">Contact</a></li>
+        </ul>
+        <a href="contact.html" class="ets-header__cta"><span>Get Quote</span></a>
+      </nav>
+      <button class="ets-header__burger" id="ets-burger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="ets-header__spacer"></div>
+
+  <!-- ============================================================
+       BACKGROUND
+  ============================================================ -->
+  <div id="bg-layer">
+    <div id="bg-image"></div>
+    <div id="bg-overlay"></div>
+    <div id="bg-blobs">
+      <div class="blob blob-tech"></div>
+      <div class="blob blob-pack"></div>
+    </div>
+  </div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Swirl transition overlay -->
+  <div id="swirl-overlay">
+    <canvas id="swirl-canvas"></canvas>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main id="page">
+
+    <section id="headline">
+      <p class="eyebrow">Eswar Techno Solutions</p>
+      <h1>OUR SERVICES</h1>
+      <p>Choose the division that best matches your business requirements.</p>
+      <div class="divider"></div>
+    </section>
+
+    <div id="cards-grid">
+
+      <!-- Technology Card -->
+      <article class="service-card card-tech" tabindex="0">
+        <div class="card-shimmer"></div>
+        <div class="card-image-wrap">
+          <img src="technology-card.png" alt="Technology Solutions" />
+        </div>
+        <div class="card-body">
+          <div class="card-tag"><span class="card-tag-dot"></span> Division 01</div>
+          <h2 class="card-heading">Technology Solutions</h2>
+          <p class="card-desc">Modern software, websites, AI automation, cloud solutions and digital transformation for businesses.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn-explore btn-tech" data-dest="service/techservice.html" data-color="tech">
+            <div class="btn-ripple"></div>
+            <span class="btn-text">Explore Division</span>
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Packaging Card -->
+      <article class="service-card card-pack" tabindex="0">
+        <div class="card-shimmer"></div>
+        <div class="card-image-wrap">
+          <img src="packaging-card-bg.png" alt="Packaging Solutions" />
+        </div>
+        <div class="card-body">
+          <div class="card-tag"><span class="card-tag-dot"></span> Division 02</div>
+          <h2 class="card-heading">Packaging Solutions</h2>
+          <p class="card-desc">Innovative food packaging, machinery, branding and manufacturing solutions for growing businesses.</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn-explore btn-pack" data-dest="service/packservice.html" data-color="pack">
+            <div class="btn-ripple"></div>
+            <span class="btn-text">Explore Division</span>
+            <span class="btn-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ 
+  <footer class="ets-footer" id="ets-footer">
+    <div class="ets-footer__top">
+      <div class="ets-footer__col ets-footer__about">
+        <img class="ets-footer__logo" src="images/logo.png" alt="Eswar Techno Solutions logo">
+        <p class="ets-footer__desc">Eswar Techno Solutions provides high-quality industrial packaging solutions, automation support, and engineering services with reliability and innovation.</p>
+      </div>
+      <div class="ets-footer__col">
+        <h4 class="ets-footer__heading">Quick Links</h4>
+        <ul class="ets-footer__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="serviceindex.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="ets-footer__col">
+        <h4 class="ets-footer__heading">Services</h4>
+        <ul class="ets-footer__links">
+          <li><a href="service/techservice.html">Technology Solutions</a></li>
+          <li><a href="service/packservice.html">Packaging Solutions</a></li>
+          <li><a href="serviceindex.html">Machine Maintenance</a></li>
+          <li><a href="serviceindex.html">Engineering Support</a></li>
+          <li><a href="serviceindex.html">Custom Solutions</a></li>
+        </ul>
+      </div>
+      <div class="ets-footer__col">
+        <h4 class="ets-footer__heading">Contact</h4>
+        <ul class="ets-footer__contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0122 16.92z"/></svg>
+            <span>+91 98765 43210</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            <span>info@eswartechno.com</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Bengaluru, Karnataka, India</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <span>Mon – Sat: 9:00 AM – 6:00 PM</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="ets-footer__bottom">
+      <hr class="ets-footer__divider">
+      <div class="ets-footer__bottom-inner">
+        <p class="ets-footer__copyright">&copy; 2026 Eswar Techno Solutions. All Rights Reserved.</p>
+        <div class="ets-footer__social">
+          <a href="#" class="ets-footer__social-icon" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.87v-6.98H7.9V12h2.5V9.8c0-2.47 1.47-3.84 3.72-3.84 1.08 0 2.2.19 2.2.19v2.43h-1.24c-1.22 0-1.6.76-1.6 1.54V12h2.72l-.44 2.89h-2.28v6.98A10 10 0 0022 12z"/></svg>
+          </a>
+          <a href="#" class="ets-footer__social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0121 5v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 18.34V10.1H5.67v8.24h2.67zM7 8.9a1.55 1.55 0 100-3.1 1.55 1.55 0 000 3.1zm11.34 9.44v-4.6c0-2.46-1.32-3.61-3.08-3.61-1.42 0-2.06.78-2.41 1.33v-1.14h-2.67c.04.75 0 8.02 0 8.02h2.67v-4.48c0-.24.02-.48.09-.65.2-.48.65-.98 1.4-.98.99 0 1.39.75 1.39 1.85v4.26h2.61z"/></svg>
+          </a>
+          <a href="#" class="ets-footer__social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#" class="ets-footer__social-icon" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>-->
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+  /* =====================================================
+     HEADER JS
+  ===================================================== */
+  (function () {
+    var header  = document.getElementById('ets-header');
+    var burger  = document.getElementById('ets-burger');
+    var nav     = document.getElementById('ets-nav');
+    var links   = document.querySelectorAll('.ets-header__link:not(.ets-dropdown__trigger)');
+    var dropdownTrigger = document.getElementById('ets-dropdown-trigger');
+    var dropdown = document.getElementById('ets-services-dropdown');
+
+    function handleScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    if (burger && nav) {
+      burger.addEventListener('click', function () {
+        var isOpen = nav.classList.toggle('is-open');
+        burger.classList.toggle('is-open', isOpen);
+        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('is-open');
+          burger.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+          dropdown.classList.remove('is-open');
+        });
+      });
+    }
+
+    if (dropdownTrigger && dropdown) {
+      dropdownTrigger.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (window.innerWidth <= 860) dropdown.classList.toggle('is-open');
+      });
+      var dLinks = document.querySelectorAll('.ets-dropdown__link');
+      dLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          dropdown.classList.remove('is-open');
+          if (nav) { nav.classList.remove('is-open'); burger.classList.remove('is-open'); burger.setAttribute('aria-expanded','false'); }
+        });
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (dropdown && !dropdown.contains(e.target)) dropdown.classList.remove('is-open');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && dropdown) dropdown.classList.remove('is-open');
+    });
+
+    function attachPopRipple(el) {
+      el.addEventListener('click', function (e) {
+        el.classList.remove('is-popping');
+        void el.offsetWidth;
+        el.classList.add('is-popping');
+        el.addEventListener('animationend', function h() { el.classList.remove('is-popping'); el.removeEventListener('animationend', h); });
+        var rect = el.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.8;
+        var ripple = document.createElement('span');
+        ripple.className = 'ets-ripple';
+        ripple.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', function() { ripple.remove(); });
+      });
+    }
+    document.querySelectorAll('.ets-header__link:not(.ets-dropdown__trigger), .ets-header__cta, .ets-dropdown__link').forEach(attachPopRipple);
+  })();
+
+
+  /* =====================================================
+     PARTICLES
+  ===================================================== */
+  (function () {
+    var canvas = document.getElementById('particle-canvas');
+    var ctx = canvas.getContext('2d');
+    var W, H, particles = [];
+
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function rnd(a,b) { return Math.random()*(b-a)+a; }
+
+    function makeParticle() {
+      var xRatio = Math.random();
+      var r, g, b;
+      if (xRatio < 0.38) { r=60; g=130; b=230; }       // blue side
+      else if (xRatio > 0.62) { r=30; g=180; b=110; }  // green side
+      else { r=100; g=170; b=190; }                      // center neutral
+      return {
+        x: rnd(0,1)*W, y: rnd(0,H),
+        vx: rnd(-0.15,0.15), vy: rnd(-0.28,-0.06),
+        radius: rnd(0.5,1.9),
+        life: rnd(0.3,1), decay: rnd(0.0008,0.002),
+        r:r, g:g, b:b
+      };
+    }
+
+    for (var i=0; i<80; i++) { var p=makeParticle(); p.y=rnd(0,H); particles.push(p); }
+
+    function loop() {
+      ctx.clearRect(0,0,W,H);
+      for (var i=0; i<particles.length; i++) {
+        var p=particles[i];
+        p.x+=p.vx; p.y+=p.vy; p.life-=p.decay;
+        if (p.life<=0 || p.y<-5) { particles[i]=makeParticle(); continue; }
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle='rgba('+p.r+','+p.g+','+p.b+','+p.life.toFixed(2)+')';
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+
+
+  /* =====================================================
+     MOUSE PARALLAX
+  ===================================================== */
+  (function () {
+    var bgImg = document.getElementById('bg-image');
+    var mx=0,my=0,cx=0,cy=0;
+    window.addEventListener('mousemove', function(e) {
+      mx=(e.clientX/window.innerWidth-0.5)*2;
+      my=(e.clientY/window.innerHeight-0.5)*2;
+    });
+    function tick() {
+      cx+=(mx-cx)*0.04; cy+=(my-cy)*0.04;
+      bgImg.style.transform='scale(1.1) translate('+cx*10+'px,'+cy*7+'px)';
+      requestAnimationFrame(tick);
+    }
+    tick();
+  })();
+
+
+  /* =====================================================
+     CARD ENTRANCE
+  ===================================================== */
+  (function () {
+    var cards = document.querySelectorAll('.service-card');
+    var delays = [0.55, 0.78];
+    cards.forEach(function(card, i) {
+      card.style.transitionDelay = delays[i] + 's';
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() { card.classList.add('revealed'); });
+      });
+    });
+  })();
+
+
+  /* =====================================================
+     CARD TILT
+  ===================================================== */
+  (function () {
+    document.querySelectorAll('.service-card').forEach(function(card) {
+      card.addEventListener('mousemove', function(e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX-rect.left, y = e.clientY-rect.top;
+        var cx = rect.width/2, cy = rect.height/2;
+        var rotX = ((y-cy)/cy)*-5;
+        var rotY = ((x-cx)/cx)*5;
+        card.style.transform='translateY(-13px) perspective(900px) rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
+      });
+      card.addEventListener('mouseleave', function() {
+        card.style.transform='';
+      });
+    });
+  })();
+
+
+  /* =====================================================
+     BUTTON RIPPLE
+  ===================================================== */
+  document.querySelectorAll('.btn-explore').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      var ripple = btn.querySelector('.btn-ripple');
+      var rect = btn.getBoundingClientRect();
+      var x = e.clientX-rect.left, y = e.clientY-rect.top;
+      var d = Math.max(rect.width, rect.height)*2.2;
+      ripple.style.cssText='left:'+x+'px;top:'+y+'px;width:0;height:0;opacity:1;transition:none;';
+      ripple.offsetWidth;
+      ripple.style.cssText='left:'+x+'px;top:'+y+'px;width:'+d+'px;height:'+d+'px;opacity:0;transition:width 0.65s ease,height 0.65s ease,opacity 0.65s ease;';
+    });
+  });
+
+
+  /* =====================================================
+     KEYBOARD CARD ACCESS
+  ===================================================== */
+  document.querySelectorAll('.service-card').forEach(function(card) {
+    card.addEventListener('keydown', function(e) {
+      if (e.key==='Enter'||e.key===' ') { e.preventDefault(); card.querySelector('.btn-explore').click(); }
+    });
+  });
+
+
+  /* =====================================================
+     SWIRL PAGE TRANSITION
+     - No diamond, no particles, no glow bursts
+     - Clean swirl/spiral wipe opens to next page
+     - On page load / back: overlay is invisible by default
+       (display:none) — no stuck state possible
+  ===================================================== */
+  (function () {
+    var overlay = document.getElementById('swirl-overlay');
+    var canvas  = document.getElementById('swirl-canvas');
+    var ctx     = canvas.getContext('2d');
+    var busy    = false;
+
+    // CRITICAL: Always reset overlay to clean state on page show
+    // This catches back-button / bfcache restores
+    window.addEventListener('pageshow', function () {
+      overlay.style.display = 'none';
+      overlay.style.opacity = '0';
+      busy = false;
+    });
+
+    function resizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Color map — solid, no gradient descriptions
+    var COLORS = {
+      tech: { solid: '#1565c0', mid: '#1e88e5', light: '#90caf9' },
+      pack: { solid: '#1b7a50', mid: '#2e8f62', light: '#a5d6a7' }
+    };
+
+    function easeInExpo(t) { return t === 0 ? 0 : Math.pow(2, 10*t-10); }
+    function easeOutCubic(t) { return 1 - Math.pow(1-t,3); }
+
+    function runSwirl(dest, colorKey) {
+      if (busy) return;
+      busy = true;
+
+      var C = COLORS[colorKey];
+      var W = canvas.width, H = canvas.height;
+      var cx = W/2, cy = H/2;
+      var maxR = Math.sqrt(cx*cx + cy*cy) * 1.42;
+
+      overlay.style.display = 'block';
+      overlay.style.pointerEvents = 'all';
+
+      var startTime = null;
+      var DURATION  = 900; // ms total
+
+      /*
+        Swirl: draw expanding spiral arcs that spin outward
+        from center, painting colored sectors, then fill screen
+        and navigate.
+      */
+      function frame(ts) {
+        if (!startTime) startTime = ts;
+        var elapsed  = ts - startTime;
+        var progress = Math.min(elapsed / DURATION, 1);
+        var eased    = easeOutCubic(progress);
+
+        ctx.clearRect(0, 0, W, H);
+
+        // --- Phase 1 (0→0.75): Swirling sectors expand ---
+        var expandR = eased * maxR;
+        var swirlTurns = 1.5; // how many full rotations the swirl makes
+        var sectors = 6;
+
+        for (var s = 0; s < sectors; s++) {
+          var baseAngle = (s / sectors) * Math.PI * 2;
+          var swirlOffset = eased * swirlTurns * Math.PI * 2;
+          var startA = baseAngle + swirlOffset;
+          var endA   = startA + (Math.PI * 2 / sectors) * 0.72;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, expandR, startA, endA);
+          ctx.closePath();
+
+          // Alternate solid / mid tone for visible sector contrast
+          ctx.fillStyle = (s % 2 === 0) ? C.solid : C.mid;
+          ctx.fill();
+        }
+
+        // --- Phase 2 (0.6→1.0): Fill circle closes in ---
+        if (progress > 0.55) {
+          var fillP = (progress - 0.55) / 0.45;
+          var fillEased = easeInExpo(Math.min(fillP, 1));
+          var fillR = fillEased * maxR * 1.1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, fillR, 0, Math.PI * 2);
+          ctx.fillStyle = C.solid;
+          ctx.fill();
+        }
+
+        // Overall overlay fade-in (snappy)
+        overlay.style.opacity = Math.min(progress * 3, 1).toString();
+
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          // Fully covered — navigate
+          window.location.href = dest;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll('.btn-explore').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var dest  = btn.dataset.dest;
+        var color = btn.dataset.color;
+        // Small delay so button ripple is visible
+        setTimeout(function() { runSwirl(dest, color); }, 120);
+      });
+    });
+  })();
+
+
+  /* =====================================================
+     FOOTER INTERSECTION OBSERVER
+  ===================================================== */
+  (function () {
+    var footer = document.getElementById('ets-footer');
+    if (!footer) return;
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { footer.classList.add('is-visible'); obs.unobserve(footer); }
+        });
+      }, { threshold: 0.05 });
+      obs.observe(footer);
+    } else {
+      footer.classList.add('is-visible');
+    }
+  })();
+  </script>
+
+</body>
+</html>

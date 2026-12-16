@@ -1,0 +1,2412 @@
+<!-- HEADER CONNECTION -->
+<!-- Connect existing header.html here -->
+<!-- Example: <?php include 'header.html'; ?> -->
+  
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Eswar Techno Solutions - Technology & Packaging Solutions</title>
+<meta name="description" content="Explore Eswar Techno Solutions products including software development, ERP solutions, AI automation, VCI packaging, industrial packaging and customized solutions.">
+<link rel="canonical" href="https://www.eswartechnosolutions.com/products.html">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Products | Eswar Techno Solutions - Technology & Packaging Solutions">
+<meta property="og:description" content="Explore Eswar Techno Solutions products including software development, ERP solutions, AI automation, VCI packaging, industrial packaging and customized solutions.">
+<meta property="og:image" content="images/product_hero.jpeg">
+<meta property="og:url" content="https://www.eswartechnosolutions.com/products.html">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Eswar Techno Solutions Products",
+  "description": "Technology and industrial packaging solutions offered by Eswar Techno Solutions.",
+  "itemListElement": [
+    { "@type": "Product", "name": "Website Development" },
+    { "@type": "Product", "name": "Software Development" },
+    { "@type": "Product", "name": "Mobile Application Development" },
+    { "@type": "Product", "name": "E-Commerce Website Development" },
+    { "@type": "Product", "name": "Digital Marketing Solutions" },
+    { "@type": "Product", "name": "ERP Solutions" },
+    { "@type": "Product", "name": "Business Technology Solutions" },
+    { "@type": "Product", "name": "Cloud Solutions" },
+    { "@type": "Product", "name": "Database Management Solutions" },
+    { "@type": "Product", "name": "AI Automation Solutions" },
+    { "@type": "Product", "name": "VCI Packaging" },
+    { "@type": "Product", "name": "Bubble Wrap Packaging" },
+    { "@type": "Product", "name": "Honeycomb Paper Packaging" },
+    { "@type": "Product", "name": "Corrugated Boxes" },
+    { "@type": "Product", "name": "Foam Packaging Solutions" },
+    { "@type": "Product", "name": "Stretch Film Packaging" },
+    { "@type": "Product", "name": "Wooden Packaging Boxes" },
+    { "@type": "Product", "name": "Customized Industrial Packaging" },
+    { "@type": "Product", "name": "Export Packaging Solutions" },
+    { "@type": "Product", "name": "Sustainable Packaging Solutions" }
+  ]
+}
+</script>
+
+<style>
+/* =======
+=====================================================
+   ESWAR TECHNO SOLUTIONS — PRODUCTS PAGE
+   Design system: "Engineering Ledger"
+   Deep Navy + Royal Blue + Soft Gold, blueprint/spec-sheet motif
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+ #site-header:empty { min-height: 80px; }
+:root{
+  --navy:#0A1830;
+  --navy-deep:#060F1F;
+  --royal:#1B4B91;
+  --royal-light:#2E6BC7;
+  --gold:#C9A227;
+  --gold-soft:#E4C767;
+  --white:#FFFFFF;
+  --grey-light:#F4F6F9;
+  --grey:#8A93A3;
+  --line: rgba(255,255,255,0.10);
+  --line-dark: rgba(10,24,48,0.10);
+
+  --font-display:'Sora', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+
+  --ease: cubic-bezier(.22,.88,.35,1);
+  --shadow-soft: 0 20px 60px -20px rgba(10,24,48,0.35);
+  --shadow-card: 0 10px 30px -12px rgba(10,24,48,0.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family: var(--font-body);
+  background: var(--grey-light);
+  color: var(--navy);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;border:none;background:none;cursor:pointer;}
+section{position:relative;}
+.container{
+  width:100%;
+  max-width:1280px;
+  margin:0 auto;
+  padding:0 clamp(20px,5vw,64px);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* ---------- Focus ---------- */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* ---------- Eyebrow / spec-label motif ---------- */
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;height:1px;
+  background:var(--gold);
+  display:inline-block;
+}
+
+/* ---------- Preloader ---------- */
+#preloader{
+  position:fixed; inset:0; z-index:9999;
+  background:var(--navy-deep);
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity .7s var(--ease), visibility .7s var(--ease);
+}
+#preloader.loaded{opacity:0; visibility:hidden;}
+.loader-mark{
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+}
+.loader-frame{
+  width:64px;height:64px;
+  border:1px solid rgba(201,162,39,0.35);
+  border-radius:10px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.loader-frame::before,.loader-frame::after{
+  content:"";
+  position:absolute;
+  width:10px;height:10px;
+  border-color:var(--gold);
+  border-style:solid;
+}
+.loader-frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.loader-frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+.loader-glyph{
+  width:22px;height:22px;
+  border:2px solid var(--gold);
+  border-top-color:transparent;
+  border-radius:50%;
+  animation:spin 0.9s linear infinite;
+}
+.loader-text{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.2em;
+  color:var(--grey);
+  text-transform:uppercase;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  background:
+    linear-gradient(180deg, rgba(6,15,31,0.88) 0%, rgba(10,24,48,0.92) 55%, rgba(6,15,31,0.97) 100%),
+    url('/images/product_hero.jpeg') center/cover no-repeat;
+  overflow:hidden;
+  padding-top:90px;
+}
+.hero::before{
+  /* blueprint grid overlay */
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image: radial-gradient(circle at 30% 30%, black, transparent 75%);
+  pointer-events:none;
+}
+#particle-field{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.particle{
+  position:absolute;
+  width:3px;height:3px;
+  background:var(--gold-soft);
+  border-radius:50%;
+  opacity:.5;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{ transform:translateY(0) translateX(0); opacity:0;}
+  10%{opacity:.6;}
+  90%{opacity:.4;}
+  100%{ transform:translateY(-120vh) translateX(20px); opacity:0;}
+}
+.hero-shape{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:.35;
+  pointer-events:none;
+}
+.shape-a{width:420px;height:420px; background:radial-gradient(circle, var(--royal-light), transparent 70%); top:-120px; right:-100px;}
+.shape-b{width:340px;height:340px; background:radial-gradient(circle, var(--gold), transparent 70%); bottom:-140px; left:-80px; opacity:.18;}
+
+.hero-inner{
+  position:relative; z-index:2;
+  width:100%;
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:48px;
+  align-items:center;
+}
+.hero-copy{ color:var(--white); }
+.hero-copy h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(2.4rem, 5vw, 4.1rem);
+  line-height:1.08;
+  letter-spacing:-0.02em;
+  margin-bottom:22px;
+  opacity:0; transform:translateY(24px);
+  animation: revealUp .9s var(--ease) .25s forwards;
+}
+.hero-copy h1 span{ color:var(--gold-soft); }
+.hero-copy p.hero-sub{
+  font-size:clamp(1rem, 1.4vw, 1.18rem);
+  color:rgba(255,255,255,0.72);
+  max-width:520px;
+  line-height:1.65;
+  margin-bottom:38px;
+  opacity:0; transform:translateY(24px);
+  animation: revealUp .9s var(--ease) .45s forwards;
+}
+.hero-actions{
+  display:flex; gap:16px; flex-wrap:wrap;
+  opacity:0; transform:translateY(24px);
+  animation: revealUp .9s var(--ease) .65s forwards;
+}
+@keyframes revealUp{ to{ opacity:1; transform:translateY(0);} }
+
+.btn{
+  position:relative;
+  overflow:hidden;
+  display:inline-flex; align-items:center; gap:10px;
+  padding:16px 30px;
+  border-radius:999px;
+  font-weight:600; font-size:.95rem;
+  letter-spacing:.01em;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+}
+.btn-primary{
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  color:var(--navy-deep);
+  box-shadow:0 12px 30px -10px rgba(201,162,39,0.55);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 36px -10px rgba(201,162,39,0.65); }
+.btn-ghost{
+  background:rgba(255,255,255,0.06);
+  color:var(--white);
+  border:1px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(6px);
+}
+.btn-ghost:hover{ background:rgba(255,255,255,0.14); transform:translateY(-3px); }
+.btn .ripple{
+  position:absolute; border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  transform:scale(0);
+  animation: rippleAnim .6s ease-out;
+  pointer-events:none;
+}
+@keyframes rippleAnim{ to{ transform:scale(3); opacity:0; } }
+
+/* Hero glass card */
+.hero-panel{
+  position:relative;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:var(--radius-lg);
+  padding:32px;
+  backdrop-filter: blur(18px);
+  box-shadow:var(--shadow-soft);
+  opacity:0; transform:translateY(30px) rotate(1deg);
+  animation: revealUp 1s var(--ease) .5s forwards;
+  transition: transform .4s var(--ease);
+}
+.hero-panel-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.hero-panel-row:last-child{ border-bottom:none; }
+.hero-panel-row .label{
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+}
+.hero-panel-row .value{
+  font-family:var(--font-display);
+  font-weight:700; font-size:1.5rem; color:var(--white);
+}
+.hero-panel-row .value small{
+  font-family:var(--font-body); font-weight:500; font-size:.8rem; color:var(--gold-soft);
+  margin-left:6px;
+}
+.hero-panel-tag{
+  position:absolute; top:-14px; right:24px;
+  background:var(--gold);
+  color:var(--navy-deep);
+  font-family:var(--font-mono);
+  font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  padding:6px 14px; border-radius:999px;
+  font-weight:600;
+}
+
+.scroll-cue{
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+  z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.55);
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+}
+.scroll-cue .stick{
+  width:1px; height:34px;
+  background:linear-gradient(var(--gold-soft), transparent);
+  animation: scrollDown 1.8s ease-in-out infinite;
+}
+@keyframes scrollDown{ 0%{transform:scaleY(0); transform-origin:top;} 50%{transform:scaleY(1); transform-origin:top;} 51%{transform-origin:bottom;} 100%{transform:scaleY(0); transform-origin:bottom;} }
+
+@media(max-width:940px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .hero-panel{ order:-1; }
+}
+
+/* ============================================================
+   SECTION SHELL / REVEAL
+   ============================================================ */
+.section{ padding:118px 0; }
+.section-tight{ padding:80px 0; }
+.section-head{
+  max-width:640px;
+  margin-bottom:56px;
+}
+.section-head h2{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(1.9rem, 3.2vw, 2.7rem);
+  letter-spacing:-0.01em;
+  line-height:1.15;
+  color:var(--navy);
+}
+.section-head p{
+  margin-top:16px;
+  color:var(--grey);
+  font-size:1.02rem;
+  line-height:1.7;
+}
+.section-head.on-dark h2{ color:var(--white); }
+.section-head.on-dark p{ color:rgba(255,255,255,0.62); }
+
+[data-reveal]{
+  opacity:0;
+  transform:translateY(36px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+[data-reveal].is-visible{ opacity:1; transform:translateY(0); }
+[data-reveal-stagger] > *{
+  opacity:0; transform:translateY(30px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+[data-reveal-stagger].is-visible > *{ opacity:1; transform:translateY(0); }
+
+/* ============================================================
+   CATEGORY SWITCHER
+   ============================================================ */
+.switcher-wrap{ background:var(--navy); position:relative; overflow:hidden; }
+.switcher-wrap::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;
+}
+.switcher{
+  position:relative; z-index:1;
+  display:flex; justify-content:center;
+}
+.switcher-track{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+  max-width:760px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:999px;
+  padding:6px;
+}
+.switcher-thumb{
+  position:absolute;
+  top:6px; left:6px;
+  width:calc(50% - 6px);
+  height:calc(100% - 12px);
+  background:linear-gradient(135deg, var(--gold-soft), var(--gold));
+  border-radius:999px;
+  transition: transform .5s var(--ease);
+  z-index:0;
+}
+.switcher-track[data-active="packaging"] .switcher-thumb{ transform:translateX(100%); }
+.tab-btn{
+  position:relative; z-index:1;
+  padding:18px 20px;
+  text-align:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(.92rem, 1.3vw, 1.05rem);
+  color:rgba(255,255,255,0.72);
+  border-radius:999px;
+  transition: color .4s var(--ease);
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.tab-btn .tab-code{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em;
+  opacity:.7;
+}
+.tab-btn.is-active{ color:var(--navy-deep); }
+.tab-btn.is-active .tab-code{ color:var(--navy-deep); opacity:.55; }
+
+/* ============================================================
+   PRODUCT GRID + CARDS
+   ============================================================ */
+.grid-panel{ display:none; }
+.grid-panel.is-active{ display:block; animation: gridIn .6s var(--ease); }
+@keyframes gridIn{ from{ opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);} }
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+  gap:28px;
+}
+
+.card{
+  position:relative;
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  border:1px solid var(--line-dark);
+  box-shadow:var(--shadow-card);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s var(--ease);
+  display:flex; flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px -20px rgba(10,24,48,0.28);
+  border-color:rgba(201,162,39,0.45);
+}
+/* corner bracket signature */
+.card::before, .card::after{
+  content:"";
+  position:absolute;
+  width:22px; height:22px;
+  border-color:var(--gold);
+  z-index:3;
+  opacity:0;
+  transition:opacity .4s var(--ease), width .4s var(--ease), height .4s var(--ease);
+}
+.card::before{ top:10px; left:10px; border-style:solid; border-width:2px 0 0 2px; }
+.card::after{ bottom:10px; right:10px; border-style:solid; border-width:0 2px 2px 0; }
+.card:hover::before, .card:hover::after{ opacity:1; width:28px; height:28px; }
+
+.card-media{
+  position:relative;
+  height:200px;
+  background:linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%);
+  overflow:hidden;
+}
+.card-media img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.card:hover .card-media img{ transform:scale(1.08); }
+.card-media.img-fallback img{ display:none; }
+.card-media .fallback-glyph{
+  display:none;
+  position:absolute; inset:0;
+  align-items:center; justify-content:center;
+}
+.card-media.img-fallback .fallback-glyph{ display:flex; }
+.card-media .fallback-glyph svg{ width:52px; height:52px; opacity:.5; }
+
+.card-code{
+  position:absolute; top:14px; left:14px; z-index:2;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.08em;
+  color:var(--white); background:rgba(6,15,31,0.55);
+  padding:5px 10px; border-radius:999px;
+  backdrop-filter:blur(4px);
+}
+.card-icon{
+  position:absolute; bottom:-24px; left:22px; z-index:2;
+  width:52px; height:52px;
+  background:var(--white);
+  border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 22px -8px rgba(10,24,48,0.35);
+}
+.card-icon svg{ width:26px; height:26px; stroke:var(--royal); }
+
+.card-body{
+  padding:38px 26px 26px;
+  display:flex; flex-direction:column; gap:14px; flex:1;
+}
+.card-body h3{
+  font-family:var(--font-display);
+  font-size:1.15rem; font-weight:700;
+  color:var(--navy);
+  letter-spacing:-0.01em;
+}
+.card-body p.card-desc{
+  color:var(--grey);
+  font-size:.93rem;
+  line-height:1.6;
+}
+.card-features{
+  display:flex; flex-direction:column; gap:8px;
+  margin-top:2px;
+}
+.card-features li{
+  display:flex; align-items:center; gap:8px;
+  font-size:.83rem; color:var(--navy);
+  font-weight:500;
+}
+.card-features li::before{
+  content:"";
+  width:6px; height:6px;
+  border-radius:1px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+.card-footer{
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid var(--line-dark);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.learn-more{
+  display:inline-flex; align-items:center; gap:8px;
+  font-weight:700; font-size:.87rem;
+  color:var(--royal);
+  transition: gap .3s var(--ease), color .3s var(--ease);
+}
+.learn-more svg{ width:16px; height:16px; transition:transform .35s var(--ease); }
+.card:hover .learn-more{ gap:12px; color:var(--gold); }
+.card:hover .learn-more svg{ transform:translateX(3px); }
+
+/* ============================================================
+   WHY CHOOSE
+   ============================================================ */
+.why-wrap{ background:var(--white); }
+.stat-strip{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:24px;
+  margin-bottom:72px;
+  padding:36px;
+  border-radius:var(--radius-lg);
+  background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+  position:relative; overflow:hidden;
+}
+.stat-strip::before{
+  content:""; position:absolute; inset:0;
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.stat-item{ position:relative; z-index:1; text-align:center; }
+.stat-item .stat-num{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  color:var(--gold-soft);
+}
+.stat-item .stat-label{
+  margin-top:6px;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+  gap:24px;
+}
+.why-card{
+  padding:34px 28px;
+  border-radius:var(--radius-md);
+  background:var(--grey-light);
+  border:1px solid var(--line-dark);
+  transition: transform .45s var(--ease), background .45s var(--ease), box-shadow .45s var(--ease);
+}
+.why-card:hover{
+  transform:translateY(-6px);
+  background:var(--white);
+  box-shadow:var(--shadow-card);
+}
+.why-icon{
+  width:50px; height:50px;
+  border-radius:12px;
+  background:linear-gradient(135deg, var(--royal), var(--navy));
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.why-icon svg{ width:24px; height:24px; stroke:var(--gold-soft); }
+.why-card h3{
+  font-family:var(--font-display); font-size:1.08rem; font-weight:700;
+  margin-bottom:8px;
+}
+.why-card p{ color:var(--grey); font-size:.9rem; line-height:1.6; }
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+.cta{
+  min-height:70vh;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(6,15,31,0.9), rgba(6,15,31,0.94)),
+    url('images/product_cta.jpeg') center/cover no-repeat;
+  padding:100px 0;
+}
+.cta-shape{
+  position:absolute; border-radius:50%;
+  filter:blur(70px); opacity:.3; pointer-events:none;
+}
+.cta-shape-a{ width:380px; height:380px; background:radial-gradient(circle,var(--gold),transparent 70%); top:-100px; left:10%; }
+.cta-shape-b{ width:320px; height:320px; background:radial-gradient(circle,var(--royal-light),transparent 70%); bottom:-120px; right:8%; }
+.cta-panel{
+  position:relative; z-index:1;
+  max-width:720px;
+  margin:0 auto;
+  text-align:center;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:var(--radius-lg);
+  padding:clamp(40px,6vw,72px);
+  backdrop-filter:blur(18px);
+  box-shadow:var(--shadow-soft);
+}
+.cta-panel h2{
+  font-family:var(--font-display); font-weight:800;
+  font-size:clamp(1.9rem,4vw,2.8rem);
+  color:var(--white);
+  letter-spacing:-0.01em;
+  margin-bottom:18px;
+}
+.cta-panel p{
+  color:rgba(255,255,255,0.68);
+  font-size:1.02rem;
+  max-width:480px;
+  margin:0 auto 34px;
+  line-height:1.7;
+}
+.cta-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* footer connection notice styling not needed - plain comment only */
+
+@media(max-width:760px){
+  .stat-strip{ grid-template-columns:repeat(2,1fr); }
+  .section{ padding:80px 0; }
+}
+
+#site-header { position: sticky; top: 0; z-index: 999; }
+
+</style>
+</head>
+<body>
+
+<!-- Preloader -->
+
+
+<div id="preloader">
+  <div class="loader-mark">
+    <div class="loader-frame"><div class="loader-glyph"></div></div>
+    <div class="loader-text">Loading Solutions</div>
+  </div>
+</div>
+
+ <div id="site-header"></div>
+
+<!-- ============================================================
+     SECTION 1 — HERO
+============================================================ -->
+<section class="hero" id="hero">
+  <div id="particle-field"></div>
+  <div class="hero-shape shape-a"></div>
+  <div class="hero-shape shape-b"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Products &amp; Solutions Catalog</div>
+      <h1>Smart Technology &amp; <span>Packaging Solutions</span></h1>
+      <p class="hero-sub">Empowering Businesses Through Digital Innovation and Advanced Packaging Technologies.</p>
+      <div class="hero-actions">
+        <a href="#category-switcher" class="btn btn-primary" data-ripple>Explore Products</a>
+        <a href="contact.html" class="btn btn-ghost" data-ripple>Contact Us</a>
+      </div>
+    </div>
+
+    <div class="hero-panel" id="hero-panel">
+      <div class="hero-panel-tag">Catalog Index</div>
+      <div class="hero-panel-row">
+        <span class="label">Technology Lines</span>
+        <span class="value" data-count="10">0<small>SKUs</small></span>
+      </div>
+      <div class="hero-panel-row">
+        <span class="label">Packaging Lines</span>
+        <span class="value" data-count="10">0<small>SKUs</small></span>
+      </div>
+      <div class="hero-panel-row">
+        <span class="label">Industries Served</span>
+        <span class="value" data-count="12">0<small>+</small></span>
+      </div>
+      <div class="hero-panel-row">
+        <span class="label">Delivery Standard</span>
+        <span class="value" style="font-size:1.05rem;">Export Grade</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — CATEGORY SWITCHER
+============================================================ -->
+<section class="switcher-wrap section-tight" id="category-switcher">
+  <div class="container" data-reveal>
+    <div class="section-head on-dark" style="margin:0 auto 44px; text-align:center; max-width:600px;">
+      <div class="eyebrow" style="justify-content:center;">Two Disciplines, One Standard</div>
+      <h2>Choose a Product Category</h2>
+      <p>Switch between our technology stack and our industrial packaging line.</p>
+    </div>
+
+    <div class="switcher">
+      <div class="switcher-track" id="switcherTrack" data-active="technology">
+        <div class="switcher-thumb"></div>
+        <button class="tab-btn is-active" data-target="technology">Technology Solutions <span class="tab-code">T-SERIES</span></button>
+        <button class="tab-btn" data-target="packaging">Packaging Solutions <span class="tab-code">P-SERIES</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — TECHNOLOGY PRODUCTS
+============================================================ -->
+<section class="section" style="padding-top:80px;">
+  <div class="container">
+
+    <div class="grid-panel is-active" id="panel-technology">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">T-Series</div>
+        <h2>Technology Solutions</h2>
+        <p>End-to-end digital products engineered for growth, automation and scale.</p>
+      </div>
+
+      <div class="product-grid" data-reveal-stagger>
+
+        <article class="card">
+          <div class="card-media"><img src="images/website-development.jpeg" alt="Website Development" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v5"/></svg></div>
+          </div>
+          <div class="card-code">T-01</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 4v5"/></svg></div>
+          <div class="card-body">
+            <h3>Website Development</h3>
+            <p class="card-desc">Custom responsive websites designed for businesses, startups, and enterprises.</p>
+            <ul class="card-features">
+              <li>Responsive, mobile-first builds</li>
+              <li>SEO-ready architecture</li>
+              <li>Scalable content structure</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.php" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/software-development.jpeg" alt="Software Development" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+          </div>
+          <div class="card-code">T-02</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg></div>
+          <div class="card-body">
+            <h3>Software Development</h3>
+            <p class="card-desc">Custom business software solutions for automation and workflow improvement.</p>
+            <ul class="card-features">
+              <li>Tailored to your workflow</li>
+              <li>Automation-first design</li>
+              <li>Secure, maintainable code</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/app-development.jpeg" alt="Mobile Application Development" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          </div>
+          <div class="card-code">T-03</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <div class="card-body">
+            <h3>Mobile Application Development</h3>
+            <p class="card-desc">Android and iOS applications with modern user experience.</p>
+            <ul class="card-features">
+              <li>Native Android &amp; iOS</li>
+              <li>Modern UX patterns</li>
+              <li>App-store ready delivery</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/ecommerce.jpeg" alt="E-Commerce Website Development" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.8h8.2a2 2 0 0 0 2-1.6L21 7H6"/></svg></div>
+          </div>
+          <div class="card-code">T-04</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h2l2.4 12.2a2 2 0 0 0 2 1.8h8.2a2 2 0 0 0 2-1.6L21 7H6"/></svg></div>
+          <div class="card-body">
+            <h3>E-Commerce Website Development</h3>
+            <p class="card-desc">Complete online stores with payment integration and inventory management.</p>
+            <ul class="card-features">
+              <li>Secure payment integration</li>
+              <li>Live inventory management</li>
+              <li>Conversion-focused design</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/digital-marketing.jpeg" alt="Digital Marketing Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+          </div>
+          <div class="card-code">T-05</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+          <div class="card-body">
+            <h3>Digital Marketing Solutions</h3>
+            <p class="card-desc">SEO, social media marketing, branding and online growth solutions.</p>
+            <ul class="card-features">
+              <li>Search engine optimization</li>
+              <li>Social &amp; brand strategy</li>
+              <li>Performance-driven growth</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/erp.jpeg" alt="ERP Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          </div>
+          <div class="card-code">T-06</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div class="card-body">
+            <h3>ERP Solutions</h3>
+            <p class="card-desc">Enterprise resource planning solutions for business management.</p>
+            <ul class="card-features">
+              <li>Unified business modules</li>
+              <li>Real-time reporting</li>
+              <li>Role-based access control</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/business-solutions.jpeg" alt="Business Technology Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+          </div>
+          <div class="card-code">T-07</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+          <div class="card-body">
+            <h3>Business Technology Solutions</h3>
+            <p class="card-desc">Complete digital transformation solutions for companies.</p>
+            <ul class="card-features">
+              <li>End-to-end transformation</li>
+              <li>Process digitization</li>
+              <li>Technology roadmapping</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/cloud.jpeg" alt="Cloud Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.26A8 8 0 1 0 4 15.25"/></svg></div>
+          </div>
+          <div class="card-code">T-08</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.26A8 8 0 1 0 4 15.25"/></svg></div>
+          <div class="card-body">
+            <h3>Cloud Solutions</h3>
+            <p class="card-desc">Secure cloud infrastructure and deployment services.</p>
+            <ul class="card-features">
+              <li>Scalable infrastructure</li>
+              <li>Secure deployment pipelines</li>
+              <li>24/7 uptime monitoring</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/database.jpeg" alt="Database Management Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
+          </div>
+          <div class="card-code">T-09</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
+          <div class="card-body">
+            <h3>Database Management Solutions</h3>
+            <p class="card-desc">Database design, optimization and management services.</p>
+            <ul class="card-features">
+              <li>Schema design &amp; tuning</li>
+              <li>Performance optimization</li>
+              <li>Backup &amp; recovery planning</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/ai.jpeg" alt="AI Automation Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4m-3 0h6M9 14h.01M15 14h.01"/></svg></div>
+          </div>
+          <div class="card-code">T-10</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4m-3 0h6M9 14h.01M15 14h.01"/></svg></div>
+          <div class="card-body">
+            <h3>AI Automation Solutions</h3>
+            <p class="card-desc">AI powered automation tools for improving business productivity.</p>
+            <ul class="card-features">
+              <li>Workflow automation</li>
+              <li>Predictive insights</li>
+              <li>Continuous optimization</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ============================================================
+         SECTION 4 — PACKAGING PRODUCTS
+    ============================================================ -->
+    <div class="grid-panel" id="panel-packaging">
+      <div class="section-head" data-reveal>
+        <div class="eyebrow">P-Series</div>
+        <h2>Packaging Solutions</h2>
+        <p>Industrial-grade protective packaging engineered for storage, transit and export.</p>
+      </div>
+
+      <div class="product-grid" data-reveal-stagger>
+
+        <article class="card">
+          <div class="card-media"><img src="images/vci.jpeg" alt="VCI Packaging" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg></div>
+          </div>
+          <div class="card-code">P-01</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg></div>
+          <div class="card-body">
+            <h3>VCI Packaging</h3>
+            <p class="card-desc">Advanced corrosion protection packaging solutions for industrial products.</p>
+            <ul class="card-features">
+              <li>Anti-corrosion vapour barrier</li>
+              <li>Metal parts protection</li>
+              <li>Long-term storage stability</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/bubble-wrap.jpeg" alt="Bubble Wrap Packaging" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="7" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="14" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="17" cy="14" r="2"/></svg></div>
+          </div>
+          <div class="card-code">P-02</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="7" cy="7" r="2"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="14" r="2"/><circle cx="12" cy="14" r="2"/><circle cx="17" cy="14" r="2"/></svg></div>
+          <div class="card-body">
+            <h3>Bubble Wrap Packaging</h3>
+            <p class="card-desc">Shock protection packaging for fragile products.</p>
+            <ul class="card-features">
+              <li>Cushioned impact absorption</li>
+              <li>Lightweight material</li>
+              <li>Ideal for fragile goods</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/honeycomb-paper.jpeg" alt="Honeycomb Paper Packaging" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2l6 3.5v7L12 16l-6-3.5v-7L12 2zM12 22v-6M6 12.5L1 15M18 12.5l5 2.5"/></svg></div>
+          </div>
+          <div class="card-code">P-03</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2l6 3.5v7L12 16l-6-3.5v-7L12 2z"/></svg></div>
+          <div class="card-body">
+            <h3>Honeycomb Paper Packaging</h3>
+            <p class="card-desc">Eco-friendly lightweight protective packaging.</p>
+            <ul class="card-features">
+              <li>Recyclable paper structure</li>
+              <li>High strength-to-weight ratio</li>
+              <li>Reduced shipping volume</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/corrugated-box.jpeg" alt="Corrugated Boxes" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
+          </div>
+          <div class="card-code">P-04</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg></div>
+          <div class="card-body">
+            <h3>Corrugated Boxes</h3>
+            <p class="card-desc">Strong customized boxes for transportation and storage.</p>
+            <ul class="card-features">
+              <li>Custom sizes &amp; strength grades</li>
+              <li>Stack-safe construction</li>
+              <li>Print-ready surfaces</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/foam.jpeg" alt="Foam Packaging Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+          </div>
+          <div class="card-code">P-05</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+          <div class="card-body">
+            <h3>Foam Packaging Solutions</h3>
+            <p class="card-desc">Protective foam packaging for sensitive products.</p>
+            <ul class="card-features">
+              <li>Die-cut precision inserts</li>
+              <li>Vibration &amp; shock dampening</li>
+              <li>Custom density options</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/stretch-film.jpeg" alt="Stretch Film Packaging" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+          </div>
+          <div class="card-code">P-06</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div class="card-body">
+            <h3>Stretch Film Packaging</h3>
+            <p class="card-desc">Industrial wrapping solutions for secure shipping.</p>
+            <ul class="card-features">
+              <li>High load-holding force</li>
+              <li>Pallet stabilization</li>
+              <li>Tear &amp; puncture resistant</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/wooden-box.jpeg" alt="Wooden Packaging Boxes" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M3 7l9-4 9 4M12 3v4"/></svg></div>
+          </div>
+          <div class="card-code">P-07</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M3 7l9-4 9 4M12 3v4"/></svg></div>
+          <div class="card-body">
+            <h3>Wooden Packaging Boxes</h3>
+            <p class="card-desc">Heavy-duty wooden packaging for industrial goods.</p>
+            <ul class="card-features">
+              <li>Heavy-load capacity</li>
+              <li>Fumigation-compliant options</li>
+              <li>Machinery &amp; equipment safe</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/industrial-packaging.jpeg" alt="Customized Industrial Packaging" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M14.7 6.3a1 1 0 0 0 1.4 1.4l3-3a1 1 0 0 0-1.4-1.4l-3 3zM3 21l6-1 9-9-5-5-9 9-1 6z"/></svg></div>
+          </div>
+          <div class="card-code">P-08</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 1.4 1.4l3-3a1 1 0 0 0-1.4-1.4l-3 3zM3 21l6-1 9-9-5-5-9 9-1 6z"/></svg></div>
+          <div class="card-body">
+            <h3>Customized Industrial Packaging</h3>
+            <p class="card-desc">Custom packaging designed according to product requirements.</p>
+            <ul class="card-features">
+              <li>Engineered to spec</li>
+              <li>Prototype &amp; sample testing</li>
+              <li>Volume-scalable production</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/export-packaging.jpeg" alt="Export Packaging Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></div>
+          </div>
+          <div class="card-code">P-09</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg></div>
+          <div class="card-body">
+            <h3>Export Packaging Solutions</h3>
+            <p class="card-desc">International standard packaging for export businesses.</p>
+            <ul class="card-features">
+              <li>Compliant with export norms</li>
+              <li>Moisture &amp; transit protection</li>
+              <li>Global freight compatibility</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/eco-packaging.jpeg" alt="Sustainable Packaging Solutions" loading="lazy">
+            <div class="fallback-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 22s8-4 8-12a8 8 0 0 0-16 0c0 8 8 12 8 12z"/><path d="M12 14v-4M12 10c0-2 1-3 3-3"/></svg></div>
+          </div>
+          <div class="card-code">P-10</div>
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-12a8 8 0 0 0-16 0c0 8 8 12 8 12z"/><path d="M12 14v-4M12 10c0-2 1-3 3-3"/></svg></div>
+          <div class="card-body">
+            <h3>Productive Packaging Solutions</h3>
+            <p class="card-desc">Eco-friendly packaging alternatives for modern businesses.</p>
+            <ul class="card-features">
+              <li>Biodegradable materials</li>
+              <li>Reduced carbon footprint</li>
+              <li>Recyclable end-of-life</li>
+            </ul>
+            <div class="card-footer">
+              <a href="getquote.html" class="learn-more">Get Quote<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE OUR PRODUCTS
+============================================================ -->
+<section class="section why-wrap">
+  <div class="container">
+
+    <div class="stat-strip" data-reveal-stagger>
+      <div class="stat-item"><div class="stat-num" data-count="20">0</div><div class="stat-label">Product Lines</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="12">0</div><div class="stat-label">Industries Served</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="98">0</div><div class="stat-label">% On-Time Delivery</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="24">0</div><div class="stat-label">Hour Support</div></div>
+    </div>
+
+    <div class="section-head" data-reveal>
+      <div class="eyebrow">Our Standard</div>
+      <h2>Why Choose Our Products</h2>
+      <p>Every product line is held to the same standard of engineering rigor and service quality.</p>
+    </div>
+
+    <div class="why-grid" data-reveal-stagger>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>Quality Assurance</h3>
+        <p>Every product passes structured quality checks before it reaches you.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>Custom Solutions</h3>
+        <p>Built around your product, your process, and your business goals.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Affordable Pricing</h3>
+        <p>Transparent, competitive pricing without compromising on standard.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/></svg></div>
+        <h3>Latest Technology</h3>
+        <p>We build and manufacture using current-generation tools and materials.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>Industrial Expertise</h3>
+        <p>Deep, hands-on experience across technology and industrial packaging.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Customer Support</h3>
+        <p>Responsive, dedicated support before, during and after delivery.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA
+============================================================ -->
+<section class="cta" id="final-cta">
+  <div class="cta-shape cta-shape-a"></div>
+  <div class="cta-shape cta-shape-b"></div>
+  <div class="container">
+    <div class="cta-panel" data-reveal>
+      <div class="eyebrow" style="justify-content:center;">Start The Conversation</div>
+      <h2>Ready To Transform Your Business?</h2>
+      <p>Talk to our team about the right technology or packaging solution for your business.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-primary" data-ripple>Get Started</a>
+        <a href="#" class="btn btn-ghost" data-ripple>Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER WILL BE CONNECTED SEPARATELY -->
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Preloader ---------------- */
+  window.addEventListener('load', function(){
+    var pre = document.getElementById('preloader');
+    setTimeout(function(){ pre.classList.add('loaded'); }, 400);
+  });
+
+  /* ---------------- Particle field ---------------- */
+  var field = document.getElementById('particle-field');
+  var particleCount = window.innerWidth < 700 ? 16 : 34;
+  for (var i = 0; i < particleCount; i++){
+    var p = document.createElement('span');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = (Math.random() * -20) + 'px';
+    var duration = 9 + Math.random() * 10;
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = (Math.random() * duration) + 's';
+    p.style.width = p.style.height = (1.5 + Math.random() * 2.5) + 'px';
+    field.appendChild(p);
+  }
+
+  /* ---------------- Hero mouse parallax ---------------- */
+  var hero = document.getElementById('hero');
+  var panel = document.getElementById('hero-panel');
+  var shapes = document.querySelectorAll('.hero-shape');
+  if (window.matchMedia('(pointer: fine)').matches){
+    hero.addEventListener('mousemove', function(e){
+      var rect = hero.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      panel.style.transform = 'translate(' + (x * -14) + 'px,' + (y * -14) + 'px)';
+      shapes.forEach(function(s, idx){
+        var factor = idx === 0 ? 20 : -16;
+        s.style.transform = 'translate(' + (x * factor) + 'px,' + (y * factor) + 'px)';
+      });
+    });
+    hero.addEventListener('mouseleave', function(){
+      panel.style.transform = 'translate(0,0)';
+    });
+  }
+
+  /* ---------------- Button ripple ---------------- */
+  document.querySelectorAll('[data-ripple]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var circle = document.createElement('span');
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height);
+      circle.className = 'ripple';
+      circle.style.width = circle.style.height = size + 'px';
+      circle.style.left = (e.clientX - rect.left - size / 2) + 'px';
+      circle.style.top = (e.clientY - rect.top - size / 2) + 'px';
+      btn.appendChild(circle);
+      setTimeout(function(){ circle.remove(); }, 650);
+    });
+  });
+
+  /* ---------------- Category switcher ---------------- */
+  var track = document.getElementById('switcherTrack');
+  var tabs = track.querySelectorAll('.tab-btn');
+  var panels = {
+    technology: document.getElementById('panel-technology'),
+    packaging: document.getElementById('panel-packaging')
+  };
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var target = tab.getAttribute('data-target');
+      track.setAttribute('data-active', target);
+      tabs.forEach(function(t){ t.classList.remove('is-active'); });
+      tab.classList.add('is-active');
+      Object.keys(panels).forEach(function(key){
+        panels[key].classList.toggle('is-active', key === target);
+      });
+      // re-trigger reveal for newly shown grid
+      var grid = panels[target].querySelector('[data-reveal-stagger]');
+      if (grid) { grid.classList.remove('is-visible'); void grid.offsetWidth; grid.classList.add('is-visible'); }
+    });
+  });
+
+  /* ---------------- Broken image fallback ---------------- */
+  document.querySelectorAll('.card-media img').forEach(function(img){
+    img.addEventListener('error', function(){
+      img.closest('.card-media').classList.add('img-fallback');
+    }, { once: true });
+  });
+
+  /* ---------------- Scroll reveal (Intersection Observer) ---------------- */
+  var revealTargets = document.querySelectorAll('[data-reveal], [data-reveal-stagger]');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealTargets.forEach(function(el){ io.observe(el); });
+
+  /* ---------------- Counter animation ---------------- */
+  var counters = document.querySelectorAll('[data-count]');
+  var counterIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var suffixEl = el.querySelector('small');
+      var suffixHTML = suffixEl ? suffixEl.outerHTML : '';
+      var startTime = null;
+      var duration = 1400;
+      function step(ts){
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var value = Math.floor(eased * target);
+        el.innerHTML = value + suffixHTML;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.innerHTML = target + suffixHTML;
+      }
+      requestAnimationFrame(step);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(function(el){ counterIO.observe(el); });
+
+  /* ---------------- Smooth scroll for in-page anchors ---------------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      if (id.length > 1){
+        var target = document.querySelector(id);
+        if (target){
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+})();
+
+</script>
+
+<script>
+    function etsInclude(url, targetSelector) {
+      var etstarget = document.querySelector(targetSelector);
+      return fetch(url)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Failed to load ' + url + ' (' + res.status + ')');
+          return res.text();
+        })
+        .then(function (html) {
+          etstarget.innerHTML = html;
+          // Scripts inserted via innerHTML do not execute automatically.
+          // Re-create each <script> tag so header.html / footer.html JS runs.
+          etstarget.querySelectorAll('script').forEach(function (oldScript) {
+            var newScript = document.createElement('script');
+            if (oldScript.src) {
+              newScript.src = oldScript.src;
+            } else {
+              newScript.textContent = oldScript.textContent;
+            }
+            oldScript.replaceWith(newScript);
+          });
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+          return etstarget;
+        })
+        .catch(function (err) {
+          console.error('[etsInclude]', err);
+          if (etstarget) etstarget.innerHTML = '';
+        });
+    }
+    etsInclude('header.html', '#site-header');
+    </script>
+</body>
+</html>
+
+
+<!----FOOTER CODE-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     TOKENS
+  ============================================================ */
+  :root {
+    --ft-navy:        #0b2545;
+    --ft-navy-deep:   #071a33;
+    --ft-navy-mid:    #0f3060;
+    --ft-green:       #2e6b4e;
+    --ft-green-light: #3a8762;
+    --ft-gold:        #b6892f;
+    --ft-gold-light:  #d4a843;
+    --ft-white:       #ffffff;
+    --ft-white-80:    rgba(255,255,255,.80);
+    --ft-white-55:    rgba(255,255,255,.55);
+    --ft-white-30:    rgba(255,255,255,.30);
+    --ft-white-12:    rgba(255,255,255,.12);
+    --ft-white-08:    rgba(255,255,255,.08);
+    --ft-border:      rgba(255,255,255,.13);
+    --ft-font:        'Poppins', 'Segoe UI', Arial, sans-serif;
+    --ft-ease:        cubic-bezier(0.65, 0, 0.35, 1);
+    --ft-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================
+     FOOTER SHELL
+  ============================================================ */
+  .ets-footer {
+    position: relative;
+    background:
+      linear-gradient(160deg, #071a33 0%, #0b2545 42%, #0d2e52 72%, #071a33 100%);
+    font-family: var(--ft-font);
+    overflow: hidden;
+  }
+
+  /* Ambient orbs — decorative only, purely CSS */
+  .ets-footer::before,
+  .ets-footer::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .ets-footer::before {
+    width: 480px;
+    height: 480px;
+    background: var(--ft-green);
+    top: -120px;
+    right: -80px;
+  }
+  .ets-footer::after {
+    width: 360px;
+    height: 360px;
+    background: var(--ft-gold);
+    bottom: 60px;
+    left: -60px;
+  }
+
+  /* Gold top-border accent line */
+  .ets-footer__accent {
+    position: relative;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--ft-gold) 30%,
+      var(--ft-green-light) 70%,
+      transparent 100%);
+  }
+
+  /* ============================================================
+     MAIN BODY
+  ============================================================ */
+  .ets-footer__body {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 72px 6vw 56px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 48px 40px;
+  }
+
+  /* ============================================================
+     COLUMN HEADINGS
+  ============================================================ */
+  .ets-footer__col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin: 0 0 22px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .ets-footer__col-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--ft-green-light);
+    border-radius: 2px;
+  }
+
+  /* ============================================================
+     COL 1 — BRAND
+  ============================================================ */
+  .ets-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ets-footer__logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .ets-footer__logo {
+    height: 52px;
+    width: auto;
+    filter: brightness(1.1);
+    transition: filter 0.3s var(--ft-ease), transform 0.3s var(--ft-ease);
+  }
+  .ets-footer__logo-wrap:hover .ets-footer__logo {
+    filter: brightness(1.3);
+    transform: scale(1.04);
+  }
+
+  .ets-footer__company-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ft-white);
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+  }
+  .ets-footer__company-name span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--ft-gold);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .ets-footer__tagline {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--ft-white-55);
+    margin: 0 0 28px;
+    max-width: 300px;
+  }
+
+  /* Divider */
+  .ets-footer__divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ft-gold), var(--ft-green-light));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* Social icons */
+  .ets-footer__social {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ets-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    color: var(--ft-white-80);
+    text-decoration: none;
+    font-size: 16px;
+    transition:
+      background 0.3s var(--ft-ease),
+      border-color 0.3s var(--ft-ease),
+      color 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .ets-footer__social-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ft-green);
+    opacity: 0;
+    transition: opacity 0.3s var(--ft-ease);
+  }
+  .ets-footer__social-link:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(46,107,78,.38);
+    border-color: var(--ft-green-light);
+    color: var(--ft-white);
+  }
+  .ets-footer__social-link:hover::before { opacity: 1; }
+  .ets-footer__social-link svg {
+    position: relative;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.3s var(--ft-ease-out);
+  }
+  .ets-footer__social-link:hover svg { transform: rotate(8deg) scale(1.1); }
+
+  /* WhatsApp special color on hover */
+  .ets-footer__social-link--wa:hover { box-shadow: 0 8px 20px rgba(37,211,102,.30); }
+
+  /* ============================================================
+     COL 2 — QUICK LINKS
+  ============================================================ */
+  .ets-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ets-footer__links li { position: relative; }
+
+  .ets-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    padding: 7px 0;
+    transition: color 0.28s var(--ft-ease), gap 0.28s var(--ft-ease);
+  }
+  .ets-footer__link::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--ft-gold);
+    border-radius: 2px;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition: transform 0.3s var(--ft-ease), background 0.3s var(--ft-ease);
+    flex-shrink: 0;
+  }
+  .ets-footer__link:hover {
+    color: var(--ft-white);
+  }
+  .ets-footer__link:hover::before {
+    transform: scaleX(1);
+    background: var(--ft-green-light);
+  }
+  .ets-footer__link.is-current {
+    color: var(--ft-gold-light);
+    font-weight: 500;
+  }
+  .ets-footer__link.is-current::before {
+    transform: scaleX(1);
+    background: var(--ft-gold);
+  }
+
+  /* Sub-links (Technology Solutions, Packaging Solutions) */
+  .ets-footer__links .sub {
+    padding-left: 20px;
+  }
+  .ets-footer__links .sub .ets-footer__link {
+    font-size: 12.5px;
+    color: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link::before {
+    width: 10px;
+    background: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover {
+    color: var(--ft-white-80);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover::before {
+    background: var(--ft-green-light);
+    transform: scaleX(1);
+  }
+
+  /* ============================================================
+     COL 3 — SERVICES
+  ============================================================ */
+  .ets-footer__services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ets-footer__service-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    transition: color 0.28s var(--ft-ease), padding-left 0.28s var(--ft-ease);
+  }
+  .ets-footer__service-item:last-child { border-bottom: none; }
+
+  .ets-footer__service-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ft-green);
+    flex-shrink: 0;
+    transition: background 0.28s var(--ft-ease), transform 0.28s var(--ft-ease-out);
+  }
+
+  .ets-footer__service-item:hover {
+    color: var(--ft-white);
+    padding-left: 4px;
+  }
+  .ets-footer__service-item:hover .ets-footer__service-dot {
+    background: var(--ft-gold);
+    transform: scale(1.5);
+  }
+
+  /* ============================================================
+     COL 4 — CONTACT
+  ============================================================ */
+  .ets-footer__contact-list {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ets-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .ets-footer__contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.3s var(--ft-ease), border-color 0.3s var(--ft-ease);
+  }
+  .ets-footer__contact-item:hover .ets-footer__contact-icon {
+    background: rgba(46,107,78,.22);
+    border-color: var(--ft-green);
+  }
+  .ets-footer__contact-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--ft-gold);
+    flex-shrink: 0;
+  }
+
+  .ets-footer__contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ets-footer__contact-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin-bottom: 2px;
+  }
+  .ets-footer__contact-value {
+    font-size: 13px;
+    color: var(--ft-white-80);
+    line-height: 1.55;
+    text-decoration: none;
+    transition: color 0.25s var(--ft-ease);
+  }
+  a.ets-footer__contact-value:hover { color: var(--ft-white); }
+
+  /* CTA buttons */
+  .ets-footer__cta-group {
+    display: flex;
+    flex-direction: COLUMN;
+    gap: 10px;
+  }
+
+  .ets-footer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: var(--ft-font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+      background 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+  }
+  .ets-footer__btn:focus-visible {
+    outline: 2px solid var(--ft-gold);
+    outline-offset: 2px;
+  }
+
+  /* Primary — Get Quote */
+  .ets-footer__btn--primary {
+    background: var(--ft-green);
+    color: var(--ft-white);
+  }
+  .ets-footer__btn--primary:hover {
+    background: var(--ft-green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(46,107,78,.36);
+  }
+  .ets-footer__btn--primary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Secondary — Maps */
+  .ets-footer__btn--secondary {
+    background: var(--ft-white-08);
+    color: var(--ft-white-80);
+    border: 1px solid var(--ft-border);
+    backdrop-filter: blur(8px);
+  }
+  .ets-footer__btn--secondary:hover {
+    background: var(--ft-white-12);
+    color: var(--ft-white);
+    border-color: var(--ft-white-30);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(11,37,69,.28);
+  }
+  .ets-footer__btn--secondary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Ripple */
+  .ets-ft-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255,255,255,.28);
+    transform: scale(0);
+    animation: ft-ripple 0.55s var(--ft-ease) forwards;
+  }
+  @keyframes ft-ripple {
+    to { transform: scale(1); opacity: 0; }
+  }
+
+  .ets-footer__btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     BOTTOM BAR
+  ============================================================ */
+  .ets-footer__bottom {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--ft-border);
+    background: rgba(7, 26, 51, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ets-footer__bottom-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .ets-footer__copy {
+    font-size: 12.5px;
+    color: var(--ft-white-55);
+  }
+  .ets-footer__copy strong {
+    color: var(--ft-white-80);
+    font-weight: 500;
+  }
+
+  .ets-footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ets-footer__legal-link {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: color 0.25s var(--ft-ease), background 0.25s var(--ft-ease);
+  }
+  .ets-footer__legal-link:hover {
+    color: var(--ft-white-80);
+    background: var(--ft-white-08);
+  }
+  .ets-footer__legal-sep {
+    color: var(--ft-white-30);
+    font-size: 11px;
+  }
+
+  .ets-footer__credit {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    white-space: nowrap;
+  }
+  .ets-footer__credit span {
+    color: var(--ft-gold);
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     SCROLL REVEAL — initial state (JS adds .ft-visible)
+  ============================================================ */
+  .ft-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s var(--ft-ease-out),
+      transform 0.7s var(--ft-ease-out);
+  }
+  .ft-reveal.ft-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delays */
+  .ft-reveal:nth-child(1) { transition-delay: 0.05s; }
+  .ft-reveal:nth-child(2) { transition-delay: 0.13s; }
+  .ft-reveal:nth-child(3) { transition-delay: 0.21s; }
+  .ft-reveal:nth-child(4) { transition-delay: 0.29s; }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+
+  /* Laptop */
+  @media (max-width: 1200px) {
+    .ets-footer__body {
+      grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+      gap: 40px 32px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 860px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 32px;
+      padding: 56px 5vw 44px;
+    }
+    .ets-footer__bottom-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 540px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 48px 6vw 36px;
+    }
+    .ets-footer__tagline { max-width: 100%; }
+    .ets-footer__cta-group { flex-direction: row; }
+    .ets-footer__btn { flex: 1; }
+    .ets-footer__credit { white-space: normal; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ft-reveal,
+    .ets-footer__link,
+    .ets-footer__social-link,
+    .ets-footer__service-item,
+    .ets-footer__btn {
+      animation: none !important;
+      transition: none !important;
+    }
+    .ft-reveal { opacity: 1; transform: none; }
+  }
+  
+</style>
+
+<!-- ================================================================
+     FOOTER MARKUP
+================================================================ -->
+<footer class="ets-footer" id="ets-footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- Gold accent line at the very top -->
+  <div class="ets-footer__accent" aria-hidden="true"></div>
+
+  <!-- Main 4-column grid -->
+  <div class="ets-footer__body">
+
+    <!-- ── COL 1 · BRAND ─────────────────────────────────────── -->
+    <div class="ets-footer__brand ft-reveal" aria-label="Company information">
+
+      <a href="index.html" class="ets-footer__logo-wrap" aria-label="Eswar Techno Solutions — Home">
+        <img src="images/logo.png" alt="Eswar Techno Solutions logo" class="ets-footer__logo">
+        <div class="ets-footer__company-name">
+          Eswar Techno Solutions
+          <span>Excellence in Tech &amp; Packaging</span>
+        </div>
+      </a>
+
+      <p class="ets-footer__tagline">
+        Delivering innovative Technology Solutions and Industrial Packaging with reliability, quality, and excellence.
+      </p>
+
+      <div class="ets-footer__divider" aria-hidden="true"></div>
+
+      <!-- Social icons -->
+      <nav class="ets-footer__social" aria-label="Social media links">
+
+        <!-- Facebook -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Facebook" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.44 21.93v-7.01H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.93h-2.33v7.01A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Instagram" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.2 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.163.46.349 1.26.403 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.46.163-1.26.349-2.43.403-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.77-1.153A4.9 4.9 0 0 1 1.567 19.28c-.163-.46-.349-1.26-.403-2.43C1.107 15.584 1.095 15.2 1.095 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43A4.9 4.9 0 0 1 2.72 2.95a4.9 4.9 0 0 1 1.77-1.153c.46-.163 1.26-.349 2.43-.403C8.416 2.175 8.8 2.163 12 2.163ZM12 0C8.74 0 8.333.015 7.053.072 5.775.13 4.905.333 4.14.63a6.9 6.9 0 0 0-2.494 1.623A6.9 6.9 0 0 0 .023 4.747C-.274 5.512-.477 6.382-.535 7.66-.592 8.94-.607 9.347-.607 12.607s.015 3.667.072 4.947c.058 1.277.261 2.147.558 2.912a6.9 6.9 0 0 0 1.623 2.494 6.9 6.9 0 0 0 2.494 1.623c.765.297 1.635.5 2.912.558C8.333 24.199 8.74 24.214 12 24.214s3.667-.015 4.947-.072c1.277-.058 2.147-.261 2.912-.558a6.9 6.9 0 0 0 2.494-1.623 6.9 6.9 0 0 0 1.623-2.494c.297-.765.5-1.635.558-2.912.057-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.058-1.277-.261-2.147-.558-2.912a6.9 6.9 0 0 0-1.623-2.494A6.9 6.9 0 0 0 19.859.63C19.094.333 18.224.13 16.947.072 15.667.015 15.26 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="#" class="ets-footer__social-link" aria-label="Connect on LinkedIn" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+        </a>
+
+        <!-- YouTube -->
+        <a href="#" class="ets-footer__social-link" aria-label="Subscribe on YouTube" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919876543210" class="ets-footer__social-link ets-footer__social-link--wa" aria-label="Chat on WhatsApp" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+
+      </nav>
+    </div><!-- /col 1 -->
+
+    <!-- ── COL 2 · QUICK LINKS ───────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Quick navigation links">
+      <h3 class="ets-footer__col-title">Quick Links</h3>
+      <ul class="ets-footer__links" role="list">
+        <li><a href="index.html"        class="ets-footer__link">Home</a></li>
+        <li><a href="about.html"        class="ets-footer__link">About Us</a></li>
+        <li><a href="serviceindex.html" class="ets-footer__link">Services</a></li>
+        <!--<li class="sub"><a href="services/techservice.html"  class="ets-footer__link">Technology Solutions</a></li>
+        <li class="sub"><a href="services/packservice.html"  class="ets-footer__link">Packaging Solutions</a></li>-->
+        <li><a href="products.html"      class="ets-footer__link">products</a></li>
+        <li><a href="careers.html"      class="ets-footer__link">Careers</a></li>
+        <li><a href="contact.html"      class="ets-footer__link">Contact</a></li>
+      </ul>
+    </div><!-- /col 2 -->
+
+    <!-- ── COL 3 · OUR SERVICES ─────────────────────────────── 
+    <div class="ft-reveal" aria-label="Our services">
+      <h3 class="ets-footer__col-title">Our Services</h3>
+      <ul class="ets-footer__services" role="list" aria-label="Service categories">
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Website Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Software Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            AI Solutions
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            GPS Tracking
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            VCI Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Corrugated Boxes
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Bubble Wrap
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Honeycomb Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Industrial Packaging
+          </a>
+        </li>
+      </ul>
+    </div>/col 3 -->
+
+    <!-- ── COL 4 · CONTACT ──────────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Contact information">
+      <h3 class="ets-footer__col-title">Get in Touch</h3>
+
+      <ul class="ets-footer__contact-list" role="list">
+
+        <!-- Address -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Address</span>
+            <span class="ets-footer__contact-value">
+              #42, Industrial Area, Phase II,<br>
+              Bengaluru, Karnataka 560 058
+            </span>
+          </div>
+        </li>
+
+        <!-- Phone -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.62 10.79z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Phone</span>
+            <a href="tel:+919876543210" class="ets-footer__contact-value">+91 98765 43210</a>
+          </div>
+        </li>
+
+        <!-- Email -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Email</span>
+            <a href="mailto:info@eswartechno.com" class="ets-footer__contact-value">info@eswartechno.com</a>
+          </div>
+        </li>
+
+        <!-- Working Hours -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Working Hours</span>
+            <span class="ets-footer__contact-value">
+              Mon – Sat: 9:00 AM – 6:00 PM<br>
+              Sunday: Closed
+            </span>
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- CTA Buttons -->
+      <div class="ets-footer__cta-group">
+        <a href="contact.html" class="ets-footer__btn ets-footer__btn--primary" aria-label="Get a quote from Eswar Techno Solutions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          Get a Quote
+        </a>
+        <a href="https://maps.google.com/?q=Eswar+Techno+Solutions+Bengaluru" class="ets-footer__btn ets-footer__btn--secondary" target="_blank" rel="noopener noreferrer" aria-label="Open location in Google Maps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          View on Maps
+        </a>
+      </div>
+
+    </div><!-- /col 4 -->
+
+  </div><!-- /body -->
+
+  <!-- ── BOTTOM BAR ─────────────────────────────────────────── -->
+  <div class="ets-footer__bottom">
+    <div class="ets-footer__bottom-inner">
+
+      <p class="ets-footer__copy">
+        &copy; <span id="ets-year"></span> <strong>Eswar Techno Solutions.</strong>&nbsp; All Rights Reserved.
+      </p>
+
+      <nav class="ets-footer__legal" aria-label="Legal links">
+        <a href="privacy.html"  class="ets-footer__legal-link">Privacy Policy</a>
+        <span class="ets-footer__legal-sep" aria-hidden="true">·</span>
+        <a href="terms.html"    class="ets-footer__legal-link">Terms &amp; Conditions</a>
+      </nav>
+
+      <p class="ets-footer__credit">
+        Designed &amp; Built by <span>Eswar Techno Solutions</span>
+      </p>
+
+    </div>
+  </div>
+
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. Auto-update copyright year ─────────────────────────── */
+  var yearEl = document.getElementById('ets-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ── 2. Scroll-reveal with IntersectionObserver ─────────────── */
+  var revealEls = document.querySelectorAll('.ft-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ft-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    /* Fallback: show all immediately if IO not supported */
+    revealEls.forEach(function (el) { el.classList.add('ft-visible'); });
+  }
+
+  /* ── 3. Button ripple effect ─────────────────────────────────── */
+  function attachRipple(btn) {
+    btn.addEventListener('click', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.8;
+      var ripple = document.createElement('span');
+      ripple.className = 'ets-ft-ripple';
+      ripple.style.width  = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left   = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', function () { ripple.remove(); });
+    });
+  }
+  document.querySelectorAll('.ets-footer__btn').forEach(attachRipple);
+
+  /* ── 4. Active page highlight in Quick Links ─────────────────── */
+  (function setActiveFooterLink() {
+    var path = window.location.pathname;
+    var page = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+    if (!page || page === '/') page = 'index.html';
+
+    document.querySelectorAll('.ets-footer__link').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      var hrefPage = href.substring(href.lastIndexOf('/') + 1);
+      if (hrefPage === page) {
+        link.classList.add('is-current');
+      }
+    });
+  })();
+
+})();
+</script>   
+</body>
+</html>

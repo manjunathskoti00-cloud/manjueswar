@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ===================== SEO ===================== -->
+<title>Careers | Eswar Techno Solutions</title>
+<meta name="description" content="Join Eswar Techno Solutions. Explore open roles and start your application with a technology team that builds real products, not just projects.">
+<meta name="keywords" content="Eswar Techno Solutions careers, IT jobs, software developer jobs, apply job, tech careers, join our team">
+<link rel="canonical" href="https://www.eswartechnosolutions.com/career.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Careers | Eswar Techno Solutions">
+<meta property="og:description" content="Join Eswar Techno Solutions. Start your application today.">
+<meta property="og:image" content="career_img1.png">
+<meta property="og:url" content="https://www.eswartechnosolutions.com/career.html">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Careers | Eswar Techno Solutions">
+<meta name="twitter:description" content="Join Eswar Techno Solutions. Start your application today.">
+<meta name="twitter:image" content="career_img1.png">
+
+<link rel="icon" type="image/png" href="images/logo.png">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Eswar Techno Solutions",
+  "url": "https://www.eswartechnosolutions.com",
+  "logo": "images/logo.png"
+}
+</script>
+
+<!-- ===================== FONTS ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   TOKENS
+========================================================= */
+:root{
+  --navy: #0A1930;
+  --navy-deep: #060F1E;
+  --royal: #1F4FD8;
+  --royal-light: #4571F0;
+  --gold: #C9A227;
+  --gold-light: #E7CA6B;
+  --white: #FFFFFF;
+  --gray-light: #F3F5F9;
+  --text-dark: #101828;
+  --text-muted: #5B6472;
+  --glass-bg: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.18);
+  --header-height: 84px;
+  --ease: cubic-bezier(.16,.84,.44,1);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:'Inter', sans-serif;
+  color:var(--text-dark);
+  background:var(--white);
+  overflow-x:hidden;
+  padding-top:var(--header-height);
+}
+h1,h2,h3{
+  font-family:'Sora', sans-serif;
+  margin:0;
+  letter-spacing:-0.02em;
+}
+p{ margin:0; }
+a{ text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;
+  height:1px;
+  background:var(--gold);
+  display:inline-block;
+}
+
+/* =========================================================
+   HEADER PLACEHOLDER (loaded via fetch from header.html)
+========================================================= */
+#header-placeholder{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:1000;
+  height:var(--header-height);
+}
+
+/* =========================================================
+   PAGE LOADER
+========================================================= */
+.page-loader{
+  position:fixed; inset:0;
+  background:var(--navy-deep);
+  z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity .6s var(--ease), visibility .6s var(--ease);
+}
+.page-loader.hidden{ opacity:0; visibility:hidden; }
+.loader-mark{
+  width:46px; height:46px;
+  border-radius:50%;
+  border:2px solid rgba(201,162,39,0.25);
+  border-top-color:var(--gold);
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* =========================================================
+   SCROLL PROGRESS BAR
+========================================================= */
+.scroll-progress{
+  position:fixed; top:0; left:0;
+  height:3px;
+  background:linear-gradient(90deg, var(--gold), var(--royal-light));
+  z-index:1001;
+  width:0%;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:var(--navy);
+}
+.hero-bg{
+  position:absolute; inset:0;
+  background-image:linear-gradient(180deg, rgba(6,15,30,0.72), rgba(6,15,30,0.92)), url('career_img1.png');
+  background-size:cover;
+  background-position:center;
+  transform:scale(1.08);
+  will-change:transform;
+}
+.hero-rays{
+  position:absolute; inset:0;
+  background:radial-gradient(60% 50% at 80% 10%, rgba(31,79,216,0.35), transparent 60%),
+             radial-gradient(40% 40% at 10% 90%, rgba(201,162,39,0.18), transparent 60%);
+  pointer-events:none;
+}
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  opacity:0.35;
+  pointer-events:none;
+  will-change:transform;
+}
+.blob-1{ width:340px; height:340px; background:var(--royal); top:8%; right:8%; animation:float1 12s ease-in-out infinite; }
+.blob-2{ width:260px; height:260px; background:var(--gold); bottom:6%; left:6%; animation:float2 14s ease-in-out infinite; }
+@keyframes float1{ 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(-30px,30px);} }
+@keyframes float2{ 0%,100%{ transform:translate(0,0);} 50%{ transform:translate(25px,-25px);} }
+
+#particles{
+  position:absolute; inset:0;
+  pointer-events:none;
+}
+.particle{
+  position:absolute;
+  width:3px; height:3px;
+  background:rgba(255,255,255,0.5);
+  border-radius:50%;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{ transform:translateY(0); opacity:0; }
+  10%{ opacity:1; }
+  100%{ transform:translateY(-100vh); opacity:0; }
+}
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 32px;
+  width:100%;
+}
+.hero-card{
+  max-width:640px;
+  padding:44px 40px;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  box-shadow:0 30px 80px rgba(0,0,0,0.35);
+  opacity:0;
+  transform:translateY(30px);
+  animation:cardIn 1s var(--ease) 0.3s forwards;
+}
+@keyframes cardIn{ to{ opacity:1; transform:translateY(0);} }
+
+.hero-card h1{
+  font-size:clamp(2.1rem, 4vw, 3.2rem);
+  color:var(--white);
+  line-height:1.08;
+  margin:18px 0 16px;
+}
+.hero-card h1 span{ color:var(--gold-light); }
+.hero-sub{
+  font-size:1.05rem;
+  color:rgba(255,255,255,0.78);
+  line-height:1.6;
+  max-width:520px;
+  min-height:1.6em;
+}
+.hero-sub .cursor{
+  display:inline-block;
+  width:2px;
+  background:var(--gold-light);
+  margin-left:2px;
+  animation:blink 0.9s step-end infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+.hero-actions{
+  display:flex;
+  gap:16px;
+  margin-top:32px;
+  flex-wrap:wrap;
+}
+.btn{
+  position:relative;
+  overflow:hidden;
+  padding:14px 30px;
+  border-radius:12px;
+  font-size:0.95rem;
+  font-weight:600;
+  border:1px solid transparent;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.btn:active{ transform:scale(0.97); }
+.btn-primary{
+  background:linear-gradient(135deg, var(--royal), var(--royal-light));
+  color:var(--white);
+  box-shadow:0 14px 30px rgba(31,79,216,0.35);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 38px rgba(31,79,216,0.45); }
+.btn-ghost{
+  background:rgba(255,255,255,0.06);
+  color:var(--white);
+  border-color:rgba(255,255,255,0.35);
+}
+.btn-ghost:hover{ background:rgba(255,255,255,0.14); transform:translateY(-3px); }
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.5);
+  transform:scale(0);
+  animation:rippleAnim .6s ease-out;
+  pointer-events:none;
+}
+@keyframes rippleAnim{ to{ transform:scale(3); opacity:0; } }
+
+.scroll-indicator{
+  position:absolute;
+  bottom:34px; left:50%;
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center;
+  gap:8px;
+  color:rgba(255,255,255,0.6);
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.68rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  z-index:2;
+}
+.scroll-mouse{
+  width:22px; height:34px;
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:12px;
+  position:relative;
+}
+.scroll-mouse::before{
+  content:"";
+  position:absolute;
+  top:6px; left:50%;
+  width:3px; height:6px;
+  background:var(--gold-light);
+  border-radius:2px;
+  transform:translateX(-50%);
+  animation:scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{ 0%{ opacity:1; top:6px;} 60%{ opacity:0; top:18px;} 100%{ opacity:0; top:6px;} }
+
+/* =========================================================
+   SECTION SHELL
+========================================================= */
+.section{
+  position:relative;
+  padding:110px 32px;
+}
+.section-inner{
+  max-width:1100px;
+  margin:0 auto;
+}
+.section-head{
+  max-width:640px;
+  margin-bottom:52px;
+}
+.section-head h2{
+  font-size:clamp(1.8rem, 3vw, 2.5rem);
+  color:var(--navy);
+  margin-top:14px;
+  line-height:1.15;
+}
+.section-head p{
+  margin-top:16px;
+  color:var(--text-muted);
+  font-size:1.02rem;
+  line-height:1.7;
+}
+
+/* =========================================================
+   APPLICATION SECTION
+========================================================= */
+.apply-section{
+  background:var(--gray-light);
+  overflow:hidden;
+}
+.apply-section::before{
+  content:"";
+  position:absolute;
+  top:-80px; right:-120px;
+  width:420px; height:420px;
+  background-image:url('career_img2.png');
+  background-size:cover;
+  background-position:center;
+  border-radius:50%;
+  opacity:0.12;
+  filter:blur(1px);
+}
+.apply-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns:0.85fr 1.15fr;
+  gap:40px;
+  align-items:start;
+}
+.apply-side{
+  position:sticky;
+  top:calc(var(--header-height) + 24px);
+  border-radius:20px;
+  overflow:hidden;
+  min-height:520px;
+  background:linear-gradient(180deg, rgba(10,25,48,0.35), rgba(10,25,48,0.85)), url('career_img3.png');
+  background-size:cover;
+  background-position:center;
+  padding:34px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:var(--white);
+  box-shadow:0 30px 60px rgba(10,25,48,0.25);
+}
+.apply-side .badge{
+  position:absolute;
+  top:26px; left:26px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  backdrop-filter:blur(10px);
+  padding:8px 14px 8px 8px;
+  border-radius:999px;
+}
+.apply-side .badge img{
+  width:26px; height:26px;
+  border-radius:50%;
+  object-fit:cover;
+  background:var(--white);
+}
+.apply-side .badge span{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.7rem;
+  letter-spacing:0.06em;
+  color:var(--white);
+}
+.apply-side h3{
+  font-size:1.5rem;
+  margin-bottom:10px;
+}
+.apply-side p{
+  color:rgba(255,255,255,0.82);
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+.apply-card{
+  position:relative;
+  background:rgba(255,255,255,0.75);
+  border:1px solid rgba(255,255,255,0.6);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-radius:22px;
+  padding:40px;
+  box-shadow:0 30px 60px rgba(10,25,48,0.08);
+}
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.field{ margin-bottom:20px; }
+.field.full{ grid-column:1 / -1; }
+.field label{
+  display:block;
+  font-size:0.82rem;
+  font-weight:600;
+  color:var(--navy);
+  margin-bottom:8px;
+}
+.field input,
+.field select,
+.field textarea{
+  width:100%;
+  padding:13px 16px;
+  border-radius:10px;
+  border:1px solid #DCE1EA;
+  background:var(--white);
+  font-family:'Inter', sans-serif;
+  font-size:0.95rem;
+  color:var(--text-dark);
+  transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
+}
+.field textarea{ resize:vertical; min-height:100px; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus{
+  outline:none;
+  border-color:var(--royal);
+  box-shadow:0 0 0 4px rgba(31,79,216,0.12);
+}
+.field.error input,
+.field.error select,
+.field.error textarea{
+  border-color:#D9483C;
+  box-shadow:0 0 0 4px rgba(217,72,60,0.1);
+}
+.error-msg{
+  display:none;
+  font-size:0.78rem;
+  color:#D9483C;
+  margin-top:6px;
+}
+.field.error .error-msg{ display:block; }
+
+.file-upload{
+  border:1.5px dashed #C7CEDA;
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+  color:var(--text-muted);
+  font-size:0.88rem;
+  cursor:pointer;
+  transition:border-color .25s var(--ease), background .25s var(--ease);
+  position:relative;
+}
+.file-upload:hover{ border-color:var(--royal); background:rgba(31,79,216,0.03); }
+.file-upload input{
+  position:absolute; inset:0;
+  opacity:0; cursor:pointer;
+}
+.file-upload.has-file{ color:var(--royal); border-color:var(--royal); font-weight:600; }
+
+.consent{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin:8px 0 24px;
+  font-size:0.85rem;
+  color:var(--text-muted);
+}
+.consent input{ margin-top:3px; }
+
+.submit-btn{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg, var(--navy), var(--royal));
+  color:var(--white);
+  font-weight:700;
+  font-size:1rem;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 16px 32px rgba(10,25,48,0.25);
+  transition:transform .3s var(--ease);
+}
+.submit-btn:hover{ transform:translateY(-2px); }
+
+.success-overlay{
+  position:absolute; inset:0;
+  background:rgba(255,255,255,0.97);
+  border-radius:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px;
+  opacity:0;
+  visibility:hidden;
+  transform:scale(0.96);
+  transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
+}
+.success-overlay.show{ opacity:1; visibility:visible; transform:scale(1); }
+.check-circle{
+  width:76px; height:76px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--royal), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px;
+}
+.check-circle svg{ width:34px; height:34px; }
+.success-overlay h3{ color:var(--navy); font-size:1.4rem; margin-bottom:10px; }
+.success-overlay p{ color:var(--text-muted); font-size:0.95rem; max-width:340px; }
+
+/* reveal utility */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width:900px){
+  .apply-grid{ grid-template-columns:1fr; }
+  .apply-side{ position:static; min-height:260px; }
+  .form-row{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  .hero-card{ padding:30px 24px; }
+  .section{ padding:80px 20px; }
+  .apply-card{ padding:26px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Page loader -->
+<div class="page-loader" id="pageLoader"><div class="loader-mark"></div></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===================== HEADER =====================
+     header.html is a separate static HTML file (no PHP).
+     It is loaded here at runtime with a fetch() call, so
+     career.html must sit in the same folder as header.html
+     and be served over http(s) (fetch will not work if you
+     just double-click career.html from disk).
+=========================================================== -->
+<div id="header-placeholder"></div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-rays"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div id="particles"></div>
+
+  <div class="hero-inner">
+    <div class="hero-card">
+      <span class="eyebrow">Careers at Eswar Techno Solutions</span>
+      <h1>Build Your <span>Future</span> With Us</h1>
+      <p class="hero-sub" id="typedText"></p>
+      <div class="hero-actions">
+        <a href="#apply" class="btn btn-primary" data-ripple>Start Your Application</a>
+        <a href="#apply" class="btn btn-ghost" data-ripple>Join Our Team</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</header>
+
+<!-- ===================== APPLICATION FORM ===================== -->
+<section class="section apply-section" id="apply">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <span class="eyebrow">Application</span>
+      <h2>Start Your Application</h2>
+      <p>Tell us about yourself and the role you're aiming for. Our team reviews every application personally and will reach out within a few business days.</p>
+    </div>
+
+    <div class="apply-grid">
+      <aside class="apply-side reveal">
+        <div class="badge">
+          <img src="images/logo.png" alt="Eswar Techno Solutions logo">
+          <span>ESWAR TECHNO SOLUTIONS</span>
+        </div>
+        <h3>One form. A real conversation.</h3>
+        <p>No portals, no black holes. Every submission reaches a person on our hiring team.</p>
+      </aside>
+
+      <form class="apply-card reveal" id="applyForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required>
+            <span class="error-msg">Please enter your full name.</span>
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error-msg">Please enter a valid email.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required>
+            <span class="error-msg">Please enter a valid phone number.</span>
+          </div>
+          <div class="field">
+            <label for="city">City *</label>
+            <input type="text" id="city" name="city" required>
+            <span class="error-msg">Please enter your city.</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="position">Position Applying For *</label>
+            <input type="text" id="position" name="position" placeholder="e.g. Frontend Developer" required>
+            <span class="error-msg">Please enter the position.</span>
+          </div>
+          <div class="field">
+            <label for="experience">Experience</label>
+            <select id="experience" name="experience">
+              <option value="">Select experience</option>
+              <option value="fresher">Fresher</option>
+              <option value="0-2">0 - 2 years</option>
+              <option value="2-5">2 - 5 years</option>
+              <option value="5+">5+ years</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="linkedin">LinkedIn Profile</label>
+            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="field">
+            <label for="portfolio">Portfolio Website</label>
+            <input type="url" id="portfolio" name="portfolio" placeholder="https://...">
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="resume">Resume Upload *</label>
+          <div class="file-upload" id="fileUpload">
+            <span id="fileLabel">Click to upload your resume (PDF or DOC)</span>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+          </div>
+          <span class="error-msg" id="resumeError">Please attach your resume.</span>
+        </div>
+
+        <div class="field full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Anything you'd like us to know?"></textarea>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          I agree that my information may be used for recruitment purposes at Eswar Techno Solutions.
+        </label>
+
+        <button type="submit" class="submit-btn" data-ripple>Submit Application</button>
+
+        <div class="success-overlay" id="successOverlay">
+          <div class="check-circle">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5L9 17.5L20 6.5" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Application Received</h3>
+          <p>Thank you for applying to Eswar Techno Solutions. Our hiring team will review your profile and get back to you soon.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===================== HEADER INCLUDE ===================== */
+fetch('header.html')
+  .then(function(res){ return res.text(); })
+  .then(function(html){
+    document.getElementById('header-placeholder').innerHTML = html;
+  })
+  .catch(function(){
+    console.warn('header.html could not be loaded. Make sure career.html is served from the same folder as header.html (over http/https, not opened directly from disk).');
+  });
+
+/* ===================== PAGE LOADER ===================== */
+window.addEventListener('load', function(){
+  var loader = document.getElementById('pageLoader');
+  setTimeout(function(){ loader.classList.add('hidden'); }, 400);
+});
+
+/* ===================== SCROLL PROGRESS ===================== */
+var progressBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = scrolled + '%';
+});
+
+/* ===================== PARTICLES ===================== */
+var particleField = document.getElementById('particles');
+for(var i=0; i<26; i++){
+  var p = document.createElement('span');
+  p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.animationDuration = (8 + Math.random()*10) + 's';
+  p.style.animationDelay = (Math.random()*10) + 's';
+  particleField.appendChild(p);
+}
+
+/* ===================== MOUSE PARALLAX ===================== */
+var heroBg = document.getElementById('heroBg');
+var hero = document.getElementById('hero');
+hero.addEventListener('mousemove', function(e){
+  var x = (e.clientX / window.innerWidth - 0.5) * 20;
+  var y = (e.clientY / window.innerHeight - 0.5) * 20;
+  heroBg.style.transform = 'scale(1.08) translate(' + x + 'px, ' + y + 'px)';
+});
+
+/* ===================== TYPING EFFECT ===================== */
+var typedEl = document.getElementById('typedText');
+var fullText = "Join a technology team at Eswar Techno Solutions where your skills shape real products, real clients, and real growth.";
+var idx = 0;
+function typeChar(){
+  if(idx <= fullText.length){
+    typedEl.innerHTML = fullText.slice(0, idx) + '<span class="cursor">&nbsp;</span>';
+    idx++;
+    setTimeout(typeChar, 22);
+  }
+}
+typeChar();
+
+/* ===================== SCROLL REVEAL ===================== */
+var revealEls = document.querySelectorAll('.reveal');
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(function(el){ io.observe(el); });
+
+/* ===================== RIPPLE BUTTONS ===================== */
+document.querySelectorAll('[data-ripple]').forEach(function(btn){
+  btn.addEventListener('click', function(e){
+    var rect = btn.getBoundingClientRect();
+    var ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    ripple.style.left = (e.clientX - rect.left - 10) + 'px';
+    ripple.style.top = (e.clientY - rect.top - 10) + 'px';
+    ripple.style.width = ripple.style.height = '20px';
+    btn.appendChild(ripple);
+    setTimeout(function(){ ripple.remove(); }, 600);
+  });
+});
+
+/* ===================== FILE UPLOAD LABEL ===================== */
+var fileInput = document.getElementById('resume');
+var fileUpload = document.getElementById('fileUpload');
+var fileLabel = document.getElementById('fileLabel');
+fileInput.addEventListener('change', function(){
+  if(fileInput.files.length){
+    fileLabel.textContent = fileInput.files[0].name;
+    fileUpload.classList.add('has-file');
+  }
+});
+
+/* ===================== FORM VALIDATION ===================== */
+var form = document.getElementById('applyForm');
+var successOverlay = document.getElementById('successOverlay');
+
+if(!Element.prototype.closest){
+  Element.prototype.closest = function(sel){
+    var el = this;
+    while(el){ if(el.matches(sel)) return el; el = el.parentElement; }
+    return null;
+  };
+}
+
+function setError(fieldId, hasError){
+  var field = document.getElementById(fieldId).closest('.field');
+  field.classList.toggle('error', hasError);
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var valid = true;
+
+  var required = ['fullName','email','phone','city','position'];
+  required.forEach(function(id){
+    var val = document.getElementById(id).value.trim();
+    var bad = val === '';
+    if(id === 'email' && val !== ''){
+      bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+    if(id === 'phone' && val !== ''){
+      bad = !/^[0-9+\-\s]{7,15}$/.test(val);
+    }
+    setError(id, bad);
+    if(bad) valid = false;
+  });
+
+  var resumeBad = fileInput.files.length === 0;
+  document.getElementById('resumeError').style.display = resumeBad ? 'block' : 'none';
+  fileUpload.style.borderColor = resumeBad ? '#D9483C' : '';
+  if(resumeBad) valid = false;
+
+  var consent = document.getElementById('consent');
+  if(!consent.checked){ valid = false; consent.style.outline = '2px solid #D9483C'; }
+  else{ consent.style.outline = 'none'; }
+
+  if(!valid) return;
+
+  successOverlay.classList.add('show');
+  setTimeout(function(){
+    form.reset();
+    fileLabel.textContent = 'Click to upload your resume (PDF or DOC)';
+    fileUpload.classList.remove('has-file');
+    successOverlay.classList.remove('show');
+  }, 3200);
+});
+</script>
+
+</body>
+</html>
+
+  <!---============================================================
+  ESWAR TECHNO SOLUTIONS — FOOTER (all-in-one file)
+  HTML + CSS + JS combined. Paste at the bottom of <body>,
+  after your page content. Requires logo at images/logo.png
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     TOKENS
+  ============================================================ */
+  :root {
+    --ft-navy:        #0b2545;
+    --ft-navy-deep:   #071a33;
+    --ft-navy-mid:    #0f3060;
+    --ft-green:       #2e6b4e;
+    --ft-green-light: #3a8762;
+    --ft-gold:        #b6892f;
+    --ft-gold-light:  #d4a843;
+    --ft-white:       #ffffff;
+    --ft-white-80:    rgba(255,255,255,.80);
+    --ft-white-55:    rgba(255,255,255,.55);
+    --ft-white-30:    rgba(255,255,255,.30);
+    --ft-white-12:    rgba(255,255,255,.12);
+    --ft-white-08:    rgba(255,255,255,.08);
+    --ft-border:      rgba(255,255,255,.13);
+    --ft-font:        'Poppins', 'Segoe UI', Arial, sans-serif;
+    --ft-ease:        cubic-bezier(0.65, 0, 0.35, 1);
+    --ft-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================
+     FOOTER SHELL
+  ============================================================ */
+  .ets-footer {
+    position: relative;
+    background:
+      linear-gradient(160deg, #071a33 0%, #0b2545 42%, #0d2e52 72%, #071a33 100%);
+    font-family: var(--ft-font);
+    overflow: hidden;
+  }
+
+  /* Ambient orbs — decorative only, purely CSS */
+  .ets-footer::before,
+  .ets-footer::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .ets-footer::before {
+    width: 480px;
+    height: 480px;
+    background: var(--ft-green);
+    top: -120px;
+    right: -80px;
+  }
+  .ets-footer::after {
+    width: 360px;
+    height: 360px;
+    background: var(--ft-gold);
+    bottom: 60px;
+    left: -60px;
+  }
+
+  /* Gold top-border accent line */
+  .ets-footer__accent {
+    position: relative;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--ft-gold) 30%,
+      var(--ft-green-light) 70%,
+      transparent 100%);
+  }
+
+  /* ============================================================
+     MAIN BODY
+  ============================================================ */
+  .ets-footer__body {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 72px 6vw 56px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 48px 40px;
+  }
+
+  /* ============================================================
+     COLUMN HEADINGS
+  ============================================================ */
+  .ets-footer__col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin: 0 0 22px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .ets-footer__col-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--ft-green-light);
+    border-radius: 2px;
+  }
+
+  /* ============================================================
+     COL 1 — BRAND
+  ============================================================ */
+  .ets-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ets-footer__logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .ets-footer__logo {
+    height: 52px;
+    width: auto;
+    filter: brightness(1.1);
+    transition: filter 0.3s var(--ft-ease), transform 0.3s var(--ft-ease);
+  }
+  .ets-footer__logo-wrap:hover .ets-footer__logo {
+    filter: brightness(1.3);
+    transform: scale(1.04);
+  }
+
+  .ets-footer__company-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ft-white);
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+  }
+  .ets-footer__company-name span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--ft-gold);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .ets-footer__tagline {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--ft-white-55);
+    margin: 0 0 28px;
+    max-width: 300px;
+  }
+
+  /* Divider */
+  .ets-footer__divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ft-gold), var(--ft-green-light));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* Social icons */
+  .ets-footer__social {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ets-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    color: var(--ft-white-80);
+    text-decoration: none;
+    font-size: 16px;
+    transition:
+      background 0.3s var(--ft-ease),
+      border-color 0.3s var(--ft-ease),
+      color 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .ets-footer__social-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ft-green);
+    opacity: 0;
+    transition: opacity 0.3s var(--ft-ease);
+  }
+  .ets-footer__social-link:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(46,107,78,.38);
+    border-color: var(--ft-green-light);
+    color: var(--ft-white);
+  }
+  .ets-footer__social-link:hover::before { opacity: 1; }
+  .ets-footer__social-link svg {
+    position: relative;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.3s var(--ft-ease-out);
+  }
+  .ets-footer__social-link:hover svg { transform: rotate(8deg) scale(1.1); }
+
+  /* WhatsApp special color on hover */
+  .ets-footer__social-link--wa:hover { box-shadow: 0 8px 20px rgba(37,211,102,.30); }
+
+  /* ============================================================
+     COL 2 — QUICK LINKS
+  ============================================================ */
+  .ets-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ets-footer__links li { position: relative; }
+
+  .ets-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    padding: 7px 0;
+    transition: color 0.28s var(--ft-ease), gap 0.28s var(--ft-ease);
+  }
+  .ets-footer__link::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--ft-gold);
+    border-radius: 2px;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition: transform 0.3s var(--ft-ease), background 0.3s var(--ft-ease);
+    flex-shrink: 0;
+  }
+  .ets-footer__link:hover {
+    color: var(--ft-white);
+  }
+  .ets-footer__link:hover::before {
+    transform: scaleX(1);
+    background: var(--ft-green-light);
+  }
+  .ets-footer__link.is-current {
+    color: var(--ft-gold-light);
+    font-weight: 500;
+  }
+  .ets-footer__link.is-current::before {
+    transform: scaleX(1);
+    background: var(--ft-gold);
+  }
+
+  /* Sub-links (Technology Solutions, Packaging Solutions) */
+  .ets-footer__links .sub {
+    padding-left: 20px;
+  }
+  .ets-footer__links .sub .ets-footer__link {
+    font-size: 12.5px;
+    color: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link::before {
+    width: 10px;
+    background: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover {
+    color: var(--ft-white-80);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover::before {
+    background: var(--ft-green-light);
+    transform: scaleX(1);
+  }
+
+  /* ============================================================
+     COL 3 — SERVICES
+  ============================================================ */
+  .ets-footer__services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ets-footer__service-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    transition: color 0.28s var(--ft-ease), padding-left 0.28s var(--ft-ease);
+  }
+  .ets-footer__service-item:last-child { border-bottom: none; }
+
+  .ets-footer__service-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ft-green);
+    flex-shrink: 0;
+    transition: background 0.28s var(--ft-ease), transform 0.28s var(--ft-ease-out);
+  }
+
+  .ets-footer__service-item:hover {
+    color: var(--ft-white);
+    padding-left: 4px;
+  }
+  .ets-footer__service-item:hover .ets-footer__service-dot {
+    background: var(--ft-gold);
+    transform: scale(1.5);
+  }
+
+  /* ============================================================
+     COL 4 — CONTACT
+  ============================================================ */
+  .ets-footer__contact-list {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ets-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .ets-footer__contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.3s var(--ft-ease), border-color 0.3s var(--ft-ease);
+  }
+  .ets-footer__contact-item:hover .ets-footer__contact-icon {
+    background: rgba(46,107,78,.22);
+    border-color: var(--ft-green);
+  }
+  .ets-footer__contact-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--ft-gold);
+    flex-shrink: 0;
+  }
+
+  .ets-footer__contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ets-footer__contact-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin-bottom: 2px;
+  }
+  .ets-footer__contact-value {
+    font-size: 13px;
+    color: var(--ft-white-80);
+    line-height: 1.55;
+    text-decoration: none;
+    transition: color 0.25s var(--ft-ease);
+  }
+  a.ets-footer__contact-value:hover { color: var(--ft-white); }
+
+  /* CTA buttons */
+  .ets-footer__cta-group {
+    display: flex;
+    flex-direction: COLUMN;
+    gap: 10px;
+  }
+
+  .ets-footer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: var(--ft-font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+      background 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+  }
+  .ets-footer__btn:focus-visible {
+    outline: 2px solid var(--ft-gold);
+    outline-offset: 2px;
+  }
+
+  /* Primary — Get Quote */
+  .ets-footer__btn--primary {
+    background: var(--ft-green);
+    color: var(--ft-white);
+  }
+  .ets-footer__btn--primary:hover {
+    background: var(--ft-green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(46,107,78,.36);
+  }
+  .ets-footer__btn--primary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Secondary — Maps */
+  .ets-footer__btn--secondary {
+    background: var(--ft-white-08);
+    color: var(--ft-white-80);
+    border: 1px solid var(--ft-border);
+    backdrop-filter: blur(8px);
+  }
+  .ets-footer__btn--secondary:hover {
+    background: var(--ft-white-12);
+    color: var(--ft-white);
+    border-color: var(--ft-white-30);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(11,37,69,.28);
+  }
+  .ets-footer__btn--secondary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Ripple */
+  .ets-ft-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255,255,255,.28);
+    transform: scale(0);
+    animation: ft-ripple 0.55s var(--ft-ease) forwards;
+  }
+  @keyframes ft-ripple {
+    to { transform: scale(1); opacity: 0; }
+  }
+
+  .ets-footer__btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     BOTTOM BAR
+  ============================================================ */
+  .ets-footer__bottom {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--ft-border);
+    background: rgba(7, 26, 51, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ets-footer__bottom-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .ets-footer__copy {
+    font-size: 12.5px;
+    color: var(--ft-white-55);
+  }
+  .ets-footer__copy strong {
+    color: var(--ft-white-80);
+    font-weight: 500;
+  }
+
+  .ets-footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ets-footer__legal-link {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: color 0.25s var(--ft-ease), background 0.25s var(--ft-ease);
+  }
+  .ets-footer__legal-link:hover {
+    color: var(--ft-white-80);
+    background: var(--ft-white-08);
+  }
+  .ets-footer__legal-sep {
+    color: var(--ft-white-30);
+    font-size: 11px;
+  }
+
+  .ets-footer__credit {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    white-space: nowrap;
+  }
+  .ets-footer__credit span {
+    color: var(--ft-gold);
+    font-weight: 500;
+  }
+
+  /* ============================================================
+     SCROLL REVEAL — initial state (JS adds .ft-visible)
+  ============================================================ */
+  .ft-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s var(--ft-ease-out),
+      transform 0.7s var(--ft-ease-out);
+  }
+  .ft-reveal.ft-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delays */
+  .ft-reveal:nth-child(1) { transition-delay: 0.05s; }
+  .ft-reveal:nth-child(2) { transition-delay: 0.13s; }
+  .ft-reveal:nth-child(3) { transition-delay: 0.21s; }
+  .ft-reveal:nth-child(4) { transition-delay: 0.29s; }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+
+  /* Laptop */
+  @media (max-width: 1200px) {
+    .ets-footer__body {
+      grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+      gap: 40px 32px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 860px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 32px;
+      padding: 56px 5vw 44px;
+    }
+    .ets-footer__bottom-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 540px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 48px 6vw 36px;
+    }
+    .ets-footer__tagline { max-width: 100%; }
+    .ets-footer__cta-group { flex-direction: row; }
+    .ets-footer__btn { flex: 1; }
+    .ets-footer__credit { white-space: normal; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ft-reveal,
+    .ets-footer__link,
+    .ets-footer__social-link,
+    .ets-footer__service-item,
+    .ets-footer__btn {
+      animation: none !important;
+      transition: none !important;
+    }
+    .ft-reveal { opacity: 1; transform: none; }
+  }
+  
+</style>
+
+<!-- ================================================================
+     FOOTER MARKUP
+================================================================ -->
+<footer class="ets-footer" id="ets-footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- Gold accent line at the very top -->
+  <div class="ets-footer__accent" aria-hidden="true"></div>
+
+  <!-- Main 4-column grid -->
+  <div class="ets-footer__body">
+
+    <!-- ── COL 1 · BRAND ─────────────────────────────────────── -->
+    <div class="ets-footer__brand ft-reveal" aria-label="Company information">
+
+      <a href="index.html" class="ets-footer__logo-wrap" aria-label="Eswar Techno Solutions — Home">
+        <img src="images/logo.png" alt="Eswar Techno Solutions logo" class="ets-footer__logo">
+        <div class="ets-footer__company-name">
+          Eswar Techno Solutions
+          <span>Excellence in Tech &amp; Packaging</span>
+        </div>
+      </a>
+
+      <p class="ets-footer__tagline">
+        Delivering innovative Technology Solutions and Industrial Packaging with reliability, quality, and excellence.
+      </p>
+
+      <div class="ets-footer__divider" aria-hidden="true"></div>
+
+      <!-- Social icons -->
+      <nav class="ets-footer__social" aria-label="Social media links">
+
+        <!-- Facebook -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Facebook" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.44 21.93v-7.01H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.93h-2.33v7.01A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Instagram" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.2 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.163.46.349 1.26.403 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.46.163-1.26.349-2.43.403-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.77-1.153A4.9 4.9 0 0 1 1.567 19.28c-.163-.46-.349-1.26-.403-2.43C1.107 15.584 1.095 15.2 1.095 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43A4.9 4.9 0 0 1 2.72 2.95a4.9 4.9 0 0 1 1.77-1.153c.46-.163 1.26-.349 2.43-.403C8.416 2.175 8.8 2.163 12 2.163ZM12 0C8.74 0 8.333.015 7.053.072 5.775.13 4.905.333 4.14.63a6.9 6.9 0 0 0-2.494 1.623A6.9 6.9 0 0 0 .023 4.747C-.274 5.512-.477 6.382-.535 7.66-.592 8.94-.607 9.347-.607 12.607s.015 3.667.072 4.947c.058 1.277.261 2.147.558 2.912a6.9 6.9 0 0 0 1.623 2.494 6.9 6.9 0 0 0 2.494 1.623c.765.297 1.635.5 2.912.558C8.333 24.199 8.74 24.214 12 24.214s3.667-.015 4.947-.072c1.277-.058 2.147-.261 2.912-.558a6.9 6.9 0 0 0 2.494-1.623 6.9 6.9 0 0 0 1.623-2.494c.297-.765.5-1.635.558-2.912.057-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.058-1.277-.261-2.147-.558-2.912a6.9 6.9 0 0 0-1.623-2.494A6.9 6.9 0 0 0 19.859.63C19.094.333 18.224.13 16.947.072 15.667.015 15.26 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="#" class="ets-footer__social-link" aria-label="Connect on LinkedIn" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+        </a>
+
+        <!-- YouTube -->
+        <a href="#" class="ets-footer__social-link" aria-label="Subscribe on YouTube" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919876543210" class="ets-footer__social-link ets-footer__social-link--wa" aria-label="Chat on WhatsApp" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+
+      </nav>
+    </div><!-- /col 1 --> 
+
+    <!-- ── COL 2 · QUICK LINKS ───────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Quick navigation links">
+      <h3 class="ets-footer__col-title">Quick Links</h3>
+      <ul class="ets-footer__links" role="list">
+        <li><a href="index.html"        class="ets-footer__link">Home</a></li>
+        <li><a href="about.html"        class="ets-footer__link">About Us</a></li>
+        <li><a href="serviceindex.html" class="ets-footer__link">Services</a></li>
+        <!--<li class="sub"><a href="services/techservice.html"  class="ets-footer__link">Technology Solutions</a></li>
+        <li class="sub"><a href="services/packservice.html"  class="ets-footer__link">Packaging Solutions</a></li>-->
+        <li><a href="products.html"      class="ets-footer__link">products</a></li>
+        <li><a href="careers.html"      class="ets-footer__link">Careers</a></li>
+        <li><a href="contact.html"      class="ets-footer__link">Contact</a></li>
+      </ul>
+    </div><!-- /col 2 -->
+
+    <!-- ── COL 3 · OUR SERVICES ─────────────────────────────── 
+    <div class="ft-reveal" aria-label="Our services">
+      <h3 class="ets-footer__col-title">Our Services</h3>
+      <ul class="ets-footer__services" role="list" aria-label="Service categories">
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Website Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Software Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            AI Solutions
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            GPS Tracking
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            VCI Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Corrugated Boxes
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Bubble Wrap
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Honeycomb Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Industrial Packaging
+          </a>
+        </li>
+      </ul>
+    </div>/col 3 -->
+
+    <!-- ── COL 4 · CONTACT ──────────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Contact information">
+      <h3 class="ets-footer__col-title">Get in Touch</h3>
+
+      <ul class="ets-footer__contact-list" role="list">
+
+        <!-- Address -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Address</span>
+            <span class="ets-footer__contact-value">
+              #42, Industrial Area, Phase II,<br>
+              Bengaluru, Karnataka 560 058
+            </span>
+          </div>
+        </li>
+
+        <!-- Phone -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.62 10.79z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Phone</span>
+            <a href="tel:+919876543210" class="ets-footer__contact-value">+91 98765 43210</a>
+          </div>
+        </li>
+
+        <!-- Email -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Email</span>
+            <a href="mailto:info@eswartechno.com" class="ets-footer__contact-value">info@eswartechno.com</a>
+          </div>
+        </li>
+
+        <!-- Working Hours -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Working Hours</span>
+            <span class="ets-footer__contact-value">
+              Mon – Sat: 9:00 AM – 6:00 PM<br>
+              Sunday: Closed
+            </span>
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- CTA Buttons -->
+      <div class="ets-footer__cta-group">
+        <a href="contact.html" class="ets-footer__btn ets-footer__btn--primary" aria-label="Get a quote from Eswar Techno Solutions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          Get a Quote
+        </a>
+        <a href="https://maps.google.com/?q=Eswar+Techno+Solutions+Bengaluru" class="ets-footer__btn ets-footer__btn--secondary" target="_blank" rel="noopener noreferrer" aria-label="Open location in Google Maps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          View on Maps
+        </a>
+      </div>
+
+    </div><!-- /col 4 -->
+
+  </div><!-- /body -->
+
+  <!-- ── BOTTOM BAR ─────────────────────────────────────────── -->
+  <div class="ets-footer__bottom">
+    <div class="ets-footer__bottom-inner">
+
+      <p class="ets-footer__copy">
+        &copy; <span id="ets-year"></span> <strong>Eswar Techno Solutions.</strong>&nbsp; All Rights Reserved.
+      </p>
+
+      <nav class="ets-footer__legal" aria-label="Legal links">
+        <a href="privacy.html"  class="ets-footer__legal-link">Privacy Policy</a>
+        <span class="ets-footer__legal-sep" aria-hidden="true">·</span>
+        <a href="terms.html"    class="ets-footer__legal-link">Terms &amp; Conditions</a>
+      </nav>
+
+      <p class="ets-footer__credit">
+        Designed &amp; Built by <span>Eswar Techno Solutions</span>
+      </p>
+
+    </div>
+  </div>
+
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. Auto-update copyright year ─────────────────────────── */
+  var yearEl = document.getElementById('ets-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ── 2. Scroll-reveal with IntersectionObserver ─────────────── */
+  var revealEls = document.querySelectorAll('.ft-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ft-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    /* Fallback: show all immediately if IO not supported */
+    revealEls.forEach(function (el) { el.classList.add('ft-visible'); });
+  }
+
+  /* ── 3. Button ripple effect ─────────────────────────────────── */
+  function attachRipple(btn) {
+    btn.addEventListener('click', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.8;
+      var ripple = document.createElement('span');
+      ripple.className = 'ets-ft-ripple';
+      ripple.style.width  = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left   = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', function () { ripple.remove(); });
+    });
+  }
+  document.querySelectorAll('.ets-footer__btn').forEach(attachRipple);
+
+  /* ── 4. Active page highlight in Quick Links ─────────────────── */
+  (function setActiveFooterLink() {
+    var path = window.location.pathname;
+    var page = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+    if (!page || page === '/') page = 'index.html';
+
+    document.querySelectorAll('.ets-footer__link').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      var hrefPage = href.substring(href.lastIndexOf('/') + 1);
+      if (hrefPage === page) {
+        link.classList.add('is-current');
+      }
+    });
+  })();
+
+})();
+</script>   
+</body>
+</html>

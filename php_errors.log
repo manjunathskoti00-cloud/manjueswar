@@ -1,0 +1,2 @@
+[22-Aug-2026 17:51:14 Asia/Kolkata] [Mailer] SMTP connection failed: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+[22-Aug-2026 18:10:00 Asia/Kolkata] [Mailer] SMTP connection failed: php_network_getaddresses: getaddrinfo for manjunathskoti00@gmail.com failed: A non-recoverable error occurred during a database lookup. 

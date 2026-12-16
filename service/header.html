@@ -1,0 +1,470 @@
+<!-- ============================================================
+     ESWAR TECHNO SOLUTIONS — HEADER (all-in-one file)
+     Updated: Glassmorphism, dynamic active page, no dropdown,
+              stagger animation, improved hover, relative links.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ets-navy: #0b2545;
+    --ets-gold: #b6892f;
+    --ets-green: #2e6b4e;
+    --ets-green-dark: #234f39;
+    --ets-text-muted: #565c66;
+    --ets-border: #e9eaed;
+    --ets-font: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    --ets-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* ---------- Header shell — Glassmorphism ---------- */
+  .ets-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 2px 16px rgba(11, 37, 69, 0.06);
+    z-index: 1000;
+    font-family: var(--ets-font);
+    transition: height 0.3s var(--ets-ease),
+                background 0.3s var(--ets-ease),
+                box-shadow 0.3s var(--ets-ease);
+  }
+
+  .ets-header.is-scrolled {
+    height: 64px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 24px rgba(11, 37, 69, 0.10);
+    border-bottom-color: rgba(255, 255, 255, 0.50);
+  }
+
+  .ets-header__spacer { height: 80px; }
+
+  .ets-header__inner {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ---------- Logo ---------- */
+  .ets-header__brand {
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    animation: etsFadeIn 0.7s var(--ets-ease) 0.15s forwards;
+  }
+
+  .ets-header__logo {
+    height: 42px;
+    transition: height 0.3s var(--ets-ease);
+  }
+
+  .ets-header.is-scrolled .ets-header__logo { height: 34px; }
+
+  @keyframes etsFadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Desktop nav ---------- */
+  .ets-header__nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .ets-header__menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Stagger animation — each nav item fades in with translateY */
+  .ets-header__menu li {
+    opacity: 0;
+    animation: etsFadeIn 0.6s var(--ets-ease) forwards;
+  }
+  .ets-header__menu li:nth-child(1) { animation-delay: 0.20s; }
+  .ets-header__menu li:nth-child(2) { animation-delay: 0.27s; }
+  .ets-header__menu li:nth-child(3) { animation-delay: 0.34s; }
+  .ets-header__menu li:nth-child(4) { animation-delay: 0.41s; }
+  .ets-header__menu li:nth-child(5) { animation-delay: 0.48s; }
+  .ets-header__menu li:nth-child(6) { animation-delay: 0.55s; }
+
+  /* ---------- Nav links ---------- */
+  .ets-header__link {
+    position: relative;
+    display: inline-block;
+    color: var(--ets-navy);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    padding: 8px 2px;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 0.3s var(--ets-ease),
+                transform 0.25s var(--ets-ease);
+    will-change: transform;
+  }
+
+  /* Left-to-right underline sweep */
+  .ets-header__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 100%;
+    height: 2px;
+    background: var(--ets-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ets-ease);
+  }
+
+  /* Hover: green text + subtle lift */
+  .ets-header__link:hover {
+    color: var(--ets-green);
+    transform: translateY(-2px);
+  }
+
+  .ets-header__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Active page: gold underline always visible, green text */
+  .ets-header__link.is-active {
+    color: var(--ets-green);
+  }
+
+  .ets-header__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  /* ---------- Click "pop + ripple" ---------- */
+  .ets-header__link,
+  .ets-header__cta {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ets-header__link.is-popping,
+  .ets-header__cta.is-popping {
+    animation: etsPop 0.42s var(--ets-ease);
+  }
+
+  @keyframes etsPop {
+    0%   { transform: scale(1); }
+    35%  { transform: scale(0.92); }
+    65%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  /* Ripple cannot combine with translateY on the same element cleanly,
+     so ripple is appended as a child pseudo-element span */
+  .ets-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(46, 107, 78, 0.22);
+    transform: scale(0);
+    animation: etsRipple 0.6s var(--ets-ease) forwards;
+  }
+
+  .ets-header__cta .ets-ripple { background: rgba(255, 255, 255, 0.40); }
+
+  @keyframes etsRipple {
+    to { transform: scale(1); opacity: 0; }
+  }
+
+  /* ---------- CTA button ---------- */
+  .ets-header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ets-green);
+    color: #ffffff;
+    font-family: var(--ets-font);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0;
+    animation: etsFadeIn 0.6s var(--ets-ease) 0.62s forwards;
+    transition: background 0.3s var(--ets-ease),
+                transform 0.3s var(--ets-ease),
+                box-shadow 0.3s var(--ets-ease);
+  }
+
+  .ets-header__cta:hover {
+    background: var(--ets-green-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(46, 107, 78, 0.28);
+  }
+
+  .ets-header__cta:active { transform: translateY(-1px) scale(0.97); }
+
+  /* ---------- Hamburger (mobile) ---------- */
+  .ets-header__burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .ets-header__burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--ets-navy);
+    border-radius: 2px;
+    transition: transform 0.3s var(--ets-ease),
+                opacity 0.3s var(--ets-ease),
+                background 0.3s var(--ets-ease);
+  }
+
+  .ets-header__burger.is-open span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    background: var(--ets-green);
+  }
+  .ets-header__burger.is-open span:nth-child(2) { opacity: 0; }
+  .ets-header__burger.is-open span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    background: var(--ets-green);
+  }
+
+  /* ---------- Responsive ---------- */
+
+  /* Tablet: tighten spacing */
+  @media (max-width: 1100px) {
+    .ets-header__menu { gap: 22px; }
+    .ets-header__nav  { gap: 24px; }
+    .ets-header__inner { padding: 0 4vw; }
+  }
+
+  /* Mobile: hamburger + slide-down nav */
+  @media (max-width: 860px) {
+    .ets-header__burger { display: flex; }
+
+    .ets-header__nav {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      padding: 8px 6vw 28px;
+      box-shadow: 0 12px 24px rgba(11, 37, 69, 0.08);
+      transform-origin: top;
+      transform: scaleY(0);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: transform 0.35s var(--ets-ease),
+                  opacity 0.3s var(--ets-ease),
+                  max-height 0.35s var(--ets-ease);
+    }
+
+    .ets-header.is-scrolled .ets-header__nav { top: 64px; }
+
+    .ets-header__nav.is-open {
+      transform: scaleY(1);
+      opacity: 1;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .ets-header__menu {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .ets-header__menu li { width: 100%; opacity: 1; animation: none; }
+
+    .ets-header__link {
+      width: 100%;
+      padding: 14px 4px;
+      font-size: 15.5px;
+      border-bottom: 1px solid var(--ets-border);
+    }
+
+    .ets-header__link::after { bottom: 12px; }
+
+    .ets-header__cta {
+      margin-top: 18px;
+      width: 100%;
+      opacity: 1;
+      animation: none;
+      padding: 14px 26px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ets-header,
+    .ets-header__brand,
+    .ets-header__menu li,
+    .ets-header__cta,
+    .ets-header__link,
+    .ets-header__nav,
+    .ets-header__burger span {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+   #site-header { position: sticky; top: 0; z-index: 999; }
+</style>
+  <div id="site-header"></div>
+
+
+<header class="ets-header" id="ets-header">
+  <div class="ets-header__inner">
+
+    <!-- Logo -->
+    <a href="/index.html" class="ets-header__brand" id="ets-brand">
+      <img src="../images/logo.png" alt="Eswar Techno Solutions logo" class="ets-header__logo">
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="ets-header__nav" id="ets-nav">
+      <ul class="ets-header__menu">
+        <li><a href="../index.html"        class="ets-header__link">Home</a></li>
+        <li><a href="../about.html"        class="ets-header__link">About Us</a></li>
+        <li><a href="../serviceindex.html" class="ets-header__link">Services</a></li>
+        <li><a href="../products.html"      class="ets-header__link">products</a></li>
+        <li><a href="../carrers.html"      class="ets-header__link">Careers</a></li>
+        <li><a href="../contact.html"      class="ets-header__link">Contact</a></li>
+      </ul>
+
+      <a href="../getquote.php" class="ets-header__cta"> <span>Get Quote</span>
+      </a>
+    </nav>
+
+    <!-- Hamburger (mobile) -->
+    <button class="ets-header__burger" id="ets-burger"
+            aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Spacer so fixed header doesn't overlap page content -->
+<div class="ets-header__spacer"></div>
+
+<script>
+  (function () {
+    var header  = document.getElementById('ets-header');
+    var burger  = document.getElementById('ets-burger');
+    var nav     = document.getElementById('ets-nav');
+    var links   = document.querySelectorAll('.ets-header__link');
+
+    if (!header) return;
+
+    /* ---------- Sticky shrink + shadow on scroll ---------- */
+    function handleScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    /* ---------- Dynamic active page underline ---------- */
+    (function setActivePage() {
+      // Get just the filename from the current URL path
+      var path = window.location.pathname;
+      var page = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+
+      // Normalise: empty string / bare "/" → index.html
+      if (page === '' || page === '/') page = 'index.html';
+
+      links.forEach(function (link) {
+        var href = link.getAttribute('href') || '';
+        // Compare the filename portion of the href
+        var hrefPage = href.substring(href.lastIndexOf('/') + 1);
+
+        if (hrefPage === page) {
+          link.classList.add('is-active');
+        }
+      });
+    })();
+
+    /* ---------- Mobile hamburger toggle ---------- */
+    if (burger && nav) {
+      burger.addEventListener('click', function () {
+        var isOpen = nav.classList.toggle('is-open');
+        burger.classList.toggle('is-open', isOpen);
+        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      // Close mobile menu after a link is tapped
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('is-open');
+          burger.classList.remove('is-open');
+          burger.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    /* ---------- Click "pop + ripple" interaction ---------- */
+    function attachPopRipple(el) {
+      el.addEventListener('click', function (e) {
+        // squash-and-bounce pop
+        el.classList.remove('is-popping');
+        void el.offsetWidth; // force reflow so animation restarts on rapid clicks
+        el.classList.add('is-popping');
+        el.addEventListener('animationend', function handler() {
+          el.classList.remove('is-popping');
+          el.removeEventListener('animationend', handler);
+        });
+
+        // Expanding ripple from exact click point
+        var rect = el.getBoundingClientRect();
+        var size = Math.max(rect.width, rect.height) * 1.8;
+        var ripple = document.createElement('span');
+        ripple.className = 'ets-ripple';
+        ripple.style.width  = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left   = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
+        el.appendChild(ripple);
+        ripple.addEventListener('animationend', function () { ripple.remove(); });
+      });
+    }
+
+    document.querySelectorAll('.ets-header__link, .ets-header__cta')
+            .forEach(attachPopRipple);
+
+  })();
+</script>

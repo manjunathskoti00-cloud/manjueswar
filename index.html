@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eswar Techno Solutions | Technology &amp; Industrial Packaging Solutions</title>
+<meta name="description" content="Eswar Techno Solutions delivers website &amp; software development, GPS tracking, VCI rust-preventive packaging and enterprise business support.">
+<link rel="icon" href="images/logo.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Motion libraries: GSAP core + ScrollTrigger + SplitType + Lenis (smooth scroll) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/split-type/0.3.4/index.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<style>
+  html { scroll-behavior: auto; } /* Lenis takes over smooth scrolling; auto avoids double-smoothing */
+
+  /* Reserve the header's height before it finishes loading, so the page
+     doesn't jump once header.html arrives (see etsInclude at the bottom). */
+  #site-header:empty { min-height:40px; }
+
+  :root {
+    --white: #ffffff;
+    --light-gray: #f4f5f7;
+    --mid-gray: #e4e6ea;
+    --dark-gray: #2b2f36;
+    --ink: #171a1f;
+    --navy: #0b2545;
+    --navy-soft: #13345f;
+    --gold: #b6892f;
+    --gold-soft: #d8b45f;
+    --font-head: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --ets-radius: 14px;
+
+    /* ---------- Glassmorphism tokens ---------- */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg-strong: rgba(255, 255, 255, 0.7);
+    --glass-bg-dark: rgba(11, 37, 69, 0.45);
+    --glass-bg-dark-strong: rgba(11, 37, 69, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-border-dark: rgba(255, 255, 255, 0.14);
+    --glass-blur: 18px;
+    --glass-blur-lg: 28px;
+    --glass-shadow: 0 20px 60px rgba(11, 37, 69, 0.14);
+    --glass-shadow-lg: 0 30px 90px rgba(11, 37, 69, 0.22);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  #ets-home * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #ets-home {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #ets-home img { max-width: 100%; display: block; }
+
+  /* ---------- Reusable glass utility classes ---------- */
+  #ets-home .glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--glass-highlight);
+  }
+  #ets-home .glass-dark {
+    background: var(--glass-bg-dark);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border-dark);
+    box-shadow: var(--glass-shadow-lg);
+  }
+  #ets-home .glass-strong {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(var(--glass-blur-lg));
+    backdrop-filter: blur(var(--glass-blur-lg));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow-lg), var(--glass-highlight);
+  }
+
+  #ets-home .eyebrow {
+    font-family: var(--font-head);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  #ets-home .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  #ets-home .section {
+    padding: 110px 8vw;
+    position: relative;
+  }
+  @media (max-width: 900px) {
+    #ets-home .section { padding: 72px 6vw; }
+  }
+
+  #ets-home .section-head { max-width: 640px; margin-bottom: 56px; }
+  #ets-home .section-head h2 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  #ets-home .section-head p {
+    margin-top: 18px;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: #565c66;
+  }
+
+  /* Reveal-on-scroll base states (GSAP drives the animation; these are the
+     JS-disabled / pre-hydration fallback so content is never invisible) */
+  #ets-home [data-reveal] { opacity: 0; transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  #ets-home [data-reveal="up"]    { transform: translateY(36px); }
+  #ets-home [data-reveal="left"]  { transform: translateX(-42px); }
+  #ets-home [data-reveal="right"] { transform: translateX(42px); }
+  #ets-home [data-reveal].is-visible { opacity: 1; transform: translate(0,0); }
+  #ets-home.js-gsap [data-reveal] { transition: none; } /* GSAP owns the animation once it boots */
+
+  @media (prefers-reduced-motion: reduce) {
+    #ets-home [data-reveal] { transition: none; opacity: 1; transform: none; }
+    #ets-home * { animation: none !important; }
+  }
+
+  /* ============ HERO ============ */
+  #ets-hero {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    width: 100%;
+    overflow: hidden;
+    background: var(--navy);
+  }
+
+  #ets-hero .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    z-index: 1;
+  }
+  #ets-hero .slide.active { opacity: 1; z-index: 2; }
+
+  #ets-hero .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.06);
+    transition: transform 7s linear;
+    will-change: transform;
+  }
+  #ets-hero .slide.active img { transform: scale(1.16); }
+
+  #ets-hero .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6,15,31,0.72) 0%, rgba(6,15,31,0.55) 45%, rgba(6,15,31,0.86) 100%);
+  }
+
+  /* subtle glass sheen sitting over the whole hero for depth */
+  #ets-hero .hero-glass-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(120deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 70%, rgba(255,255,255,0.04) 100%);
+  }
+
+  #ets-hero .hero-content {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 44px 8vw;
+    max-width: 900px;
+  }
+
+  /* Floating glass panel wrapping the hero copy */
+  #ets-hero .hero-glass {
+    background: rgba(11, 37, 69, 0.28);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 22px;
+    padding: 48px 52px;
+    box-shadow: 0 40px 90px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  @media (max-width: 700px) {
+    #ets-hero .hero-glass { padding: 32px 26px; border-radius: 18px; }
+  }
+
+  #ets-hero .hero-logo {
+    height: 46px;
+    margin-bottom: 34px;
+    opacity: 0;
+  }
+
+  #ets-hero .hero-sub {
+    font-family: var(--font-head);
+    color: var(--gold-soft);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 13.5px;
+    font-weight: 600;
+    opacity: 0;
+  }
+
+  #ets-hero h1 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--white);
+    font-size: clamp(38px, 6vw, 74px);
+    letter-spacing: 0.5px;
+    line-height: 1.08;
+    margin: 18px 0 22px;
+  }
+  #ets-hero h1 .word { display: inline-block; will-change: transform, opacity; }
+
+  #ets-hero .hero-desc {
+    color: rgba(255,255,255,0.82);
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 560px;
+    margin-bottom: 40px;
+    opacity: 0;
+  }
+
+  #ets-hero .hero-btns {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    opacity: 0;
+  }
+
+  #ets-home .btn {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    padding: 16px 34px;
+    border-radius: var(--ets-radius);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.35s var(--ease);
+    display: inline-block;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* light-reflection sweep on hover, shared by all buttons */
+  #ets-home .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.35) 45%, transparent 60%);
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease);
+  }
+  #ets-home .btn:hover::before { transform: translateX(120%); }
+
+  #ets-home .btn-gold {
+    background: var(--gold);
+    color: var(--white);
+  }
+  #ets-home .btn-gold:hover {
+    background: var(--gold-soft);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(182, 137, 47, 0.4);
+  }
+  #ets-home .btn-outline {
+    background: rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: var(--white);
+    border-color: rgba(255,255,255,0.55);
+  }
+  #ets-home .btn-outline:hover {
+    background: rgba(255,255,255,0.16);
+    border-color: var(--white);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 16px 32px rgba(6, 15, 31, 0.4);
+  }
+  #ets-home .btn:active { transform: translateY(-1px) scale(0.99); }
+
+  /* Hero arrows — glass discs */
+  #ets-hero .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.35s var(--ease);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  #ets-hero .arrow:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-50%) scale(1.08); }
+  #ets-hero .arrow-prev { left: 28px; }
+  #ets-hero .arrow-next { right: 28px; }
+  @media (max-width: 700px) { #ets-hero .arrow { display: none; } }
+
+  #ets-hero .dots {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: flex;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  #ets-hero .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: all 0.3s var(--ease);
+  }
+  #ets-hero .dot.active { background: var(--gold); width: 26px; border-radius: 5px; }
+
+  #ets-hero .scroll-cue {
+    position: absolute;
+    right: 8vw;
+    bottom: 40px;
+    z-index: 6;
+    color: rgba(255,255,255,0.7);
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-head);
+  }
+  #ets-hero .scroll-cue .line { width: 1px; height: 34px; background: rgba(255,255,255,0.4); position: relative; overflow: hidden; }
+  #ets-hero .scroll-cue .line::after {
+    content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 100%;
+    background: var(--gold); animation: etsScrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes etsScrollLine { 50% { top: 100%; } 100% { top: 100%; } }
+  @media (max-width: 700px) { #ets-hero .scroll-cue { display: none; } }
+
+  /* ============ WHO WE ARE ============ */
+  #ets-intro {
+    scroll-margin-top: 90px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    background: var(--white);
+  }
+  #ets-intro .intro-text ul {
+    list-style: none;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  #ets-intro .intro-text li {
+    font-size: 15px;
+    color: var(--dark-gray);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  #ets-intro .intro-text li:hover {
+    background: rgba(182, 137, 47, 0.08);
+    transform: translateX(4px);
+  }
+  #ets-intro .intro-text li svg { flex-shrink: 0; color: var(--gold); }
+  #ets-intro .intro-img { position: relative; }
+  #ets-intro .intro-img .img-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--ets-radius);
+    box-shadow: var(--glass-shadow-lg);
+  }
+  #ets-intro .intro-img img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: var(--ets-radius);
+    transition: transform 1.2s var(--ease);
+  }
+  #ets-intro .intro-img:hover img { transform: scale(1.05); }
+  /* glass corner accents replacing the old hard-line corners */
+  #ets-intro .intro-img::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: -18px;
+    width: 100px;
+    height: 100px;
+    border-top: 3px solid var(--gold);
+    border-left: 3px solid var(--gold);
+    border-top-left-radius: 18px;
+    z-index: -1;
+  }
+  #ets-intro .intro-img::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    right: -18px;
+    width: 100px;
+    height: 100px;
+    border-bottom: 3px solid var(--navy);
+    border-right: 3px solid var(--navy);
+    border-bottom-right-radius: 18px;
+    z-index: -1;
+  }
+  @media (max-width: 900px) {
+    #ets-intro { grid-template-columns: 1fr; }
+    #ets-intro .intro-text ul { grid-template-columns: 1fr; }
+  }
+
+  /* ============ WHAT WE DO ============ */
+  #ets-whatwedo {
+    background: linear-gradient(180deg, var(--light-gray), #eef0f3);
+    position: relative;
+  }
+  #ets-whatwedo .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+  }
+  #ets-whatwedo .block {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 18px;
+    padding: 46px 38px;
+    transition: background 0.45s var(--ease), transform 0.45s var(--ease), box-shadow 0.45s var(--ease), border-color 0.45s var(--ease);
+    position: relative;
+    box-shadow: 0 10px 30px rgba(11,37,69,0.06);
+  }
+  #ets-whatwedo .block:hover {
+    background: var(--glass-bg-dark-strong);
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(11,37,69,0.25);
+    border-color: rgba(182,137,47,0.5);
+    z-index: 2;
+  }
+  #ets-whatwedo .block .icon-wrap {
+    width: 58px; height: 58px;
+    border: 1px solid var(--gold);
+    border-radius: var(--ets-radius);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    margin-bottom: 26px;
+    transition: all 0.4s var(--ease);
+    background: rgba(182,137,47,0.06);
+  }
+  #ets-whatwedo .block:hover .icon-wrap { background: var(--gold); color: var(--navy); transform: scale(1.08) rotate(-4deg); }
+  #ets-whatwedo .block h3 {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+    transition: color 0.4s var(--ease);
+  }
+  #ets-whatwedo .block:hover h3 { color: var(--white); }
+  #ets-whatwedo .block p { font-size: 14.5px; line-height: 1.75; color: #5a606a; transition: color 0.4s var(--ease); }
+  #ets-whatwedo .block:hover p { color: rgba(255,255,255,0.8); }
+  @media (max-width: 900px) { #ets-whatwedo .grid3 { grid-template-columns: 1fr; } }
+
+  /* ============ SERVICES ============ */
+  #ets-services { scroll-margin-top: 90px; background: var(--white); }
+  #ets-services .grid6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+  }
+  #ets-services .card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255,255,255,0.65);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(228,230,234,0.9);
+    border-radius: var(--ets-radius);
+    transition: box-shadow 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  #ets-services .card::before {
+    /* glass shine sweep on hover */
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 40%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.9s var(--ease);
+    z-index: 3;
+    pointer-events: none;
+  }
+  #ets-services .card:hover::before { left: 130%; }
+  #ets-services .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 34px 60px rgba(11,37,69,0.18);
+    border-color: rgba(182,137,47,0.45);
+  }
+  #ets-services .card .img-wrap { height: 220px; overflow: hidden; }
+  #ets-services .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  #ets-services .card:hover img { transform: scale(1.1); }
+  #ets-services .card .card-body { padding: 28px 26px 32px; position: relative; }
+  #ets-services .card .num {
+    font-family: var(--font-head);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  #ets-services .card h3 {
+    font-family: var(--font-head);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    transition: color 0.35s var(--ease);
+  }
+  #ets-services .card:hover h3 { color: var(--gold); }
+  #ets-services .card p { font-size: 14px; line-height: 1.7; color: #5a606a; }
+  @media (max-width: 900px) { #ets-services .grid6 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { #ets-services .grid6 { grid-template-columns: 1fr; } }
+
+  /* ============ WHY CHOOSE US ============ */
+  #ets-why {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-soft) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  #ets-why .section-head h2 { color: var(--white); }
+  #ets-why .section-head p { color: rgba(255,255,255,0.7); }
+  #ets-why .grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  #ets-why .box {
+    text-align: left;
+    padding: 30px 26px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid rgba(255,255,255,0.14);
+    transition: border-color 0.4s var(--ease), transform 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  #ets-why .box:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.1);
+  }
+  #ets-why .box .icon-wrap { color: var(--gold); margin-bottom: 20px; }
+  #ets-why .box h4 { font-family: var(--font-head); font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  #ets-why .box p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.65); }
+  @media (max-width: 900px) { #ets-why .grid4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { #ets-why .grid4 { grid-template-columns: 1fr; } }
+
+  /* ============ CTA ============ */
+  #ets-cta {
+    scroll-margin-top: 90px;
+    position: relative;
+    padding: 130px 8vw;
+    background: var(--dark-gray);
+    text-align: center;
+    overflow: hidden;
+  }
+  #ets-cta .cta-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transform: scale(1.04);
+  }
+  #ets-cta .cta-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,37,69,0.88), rgba(6,15,31,0.9));
+  }
+  #ets-cta .cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 60px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.06);
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.16);
+    box-shadow: 0 40px 90px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.12);
+  }
+  @media (max-width: 700px) { #ets-cta .cta-inner { padding: 38px 24px; } }
+  #ets-cta .eyebrow { justify-content: center; }
+  #ets-cta h2 {
+    font-family: var(--font-head);
+    font-weight: 600;
+    color: var(--white);
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.25;
+    margin-bottom: 34px;
+  }
+
+  /* ---------- Floating glass nav helper (applies once header.html injects
+     its markup — targets common class/tag names without altering header.html) ---------- */
+  #site-header { position: sticky; top: 0; z-index: 999; }
+</style>
+</head>
+<body data-page="home">
+
+  <!-- Header loaded via etsInclude() at the bottom of this file -->
+  <div id="site-header"></div>
+
+  <div id="ets-home">
+
+    <!-- ============ HERO ============ -->
+    <section id="ets-hero" aria-label="Introduction">
+      <div class="slide active"><img src="images/bg-img1.jpeg" alt="Eswar Techno Solutions corporate headquarters"></div>
+      <div class="slide"><img src="images/bg-img2.jpeg" alt="Technology team at work"></div>
+      <div class="slide"><img src="images/bg-img3.jpeg" alt="Industrial packaging facility"></div>
+      <div class="slide"><img src="images/bg-img4.jpeg" alt="Digital transformation meeting"></div>
+      <div class="slide"><img src="images/bg-img5.jpeg" alt="Enterprise technology infrastructure"></div>
+      <div class="hero-glass-veil"></div>
+
+      <div class="hero-content">
+        <div class="hero-glass">
+          <img class="hero-logo" src="images/logo.png" alt="Eswar Techno Solutions logo">
+          <div class="hero-sub">Technology Solutions &amp; Industrial Packaging</div>
+          <h1 data-split-heading>ESWAR TECHNO SOLUTIONS</h1>
+          <p class="hero-desc">Providing innovative technology services, industrial packaging solutions, software development, GPS tracking solutions and enterprise business support.</p>
+          <div class="hero-btns">
+            <a href="serviceindex.html" class="btn btn-gold">Explore Services</a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="arrow arrow-prev glass" aria-label="Previous slide" onclick="etsHeroNav(-1)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="arrow arrow-next glass" aria-label="Next slide" onclick="etsHeroNav(1)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <div class="dots"></div>
+
+      <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+    </section>
+
+    <!-- ============ WHO WE ARE ============ -->
+    <section id="ets-intro" class="section">
+      <div class="intro-text" data-reveal="left">
+        <div class="eyebrow">Who We Are</div>
+        <h2 style="font-family:var(--font-head); font-weight:600; font-size:clamp(28px,3.4vw,42px); color:var(--navy); line-height:1.2;">
+          Two Divisions. One Standard of Excellence.
+        </h2>
+        <p style="margin-top:18px; font-size:16.5px; line-height:1.75; color:#565c66;">
+          Eswar Techno Solutions is a diversified engineering and technology company built on two dedicated divisions — Digital Solutions and Industrial Packaging. From websites and enterprise software to GPS tracking systems and VCI rust-preventive packaging, we bring the same discipline of precision, reliability and long-term partnership to every project we deliver.
+        </p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Technology Solutions</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Packaging Solutions</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> GPS Tracking</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Website Development</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Software Development</li>
+        </ul>
+      </div>
+      <div class="intro-img" data-reveal="right">
+        <div class="img-frame"><img src="images/company.jpeg" alt="Eswar Techno Solutions team"></div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT WE DO ============ -->
+    <section id="ets-whatwedo" class="section">
+      <div class="section-head" data-reveal="up">
+        <div class="eyebrow">What We Do</div>
+        <h2>Focused Capability Across Every Division</h2>
+      </div>
+      <div class="grid3">
+        <div class="block" data-reveal="up">
+          <div class="icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Technology Solutions</h3>
+          <p>End-to-end websites, software platforms, AI tools and GPS tracking systems engineered for reliability and scale.</p>
+        </div>
+        <div class="block" data-reveal="up">
+          <div class="icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4zM3 7v10l9 4 9-4V7"/></svg>
+          </div>
+          <h3>Packaging Solutions</h3>
+          <p>VCI rust-preventive packaging and industrial protection products engineered to safeguard goods in transit and storage.</p>
+        </div>
+        <div class="block" data-reveal="up">
+          <div class="icon-wrap">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m5-4a4 4 0 100-8 4 4 0 000 8zm6 4a4 4 0 00-3-3.87"/></svg>
+          </div>
+          <h3>Business Support</h3>
+          <p>Consulting, digital marketing and enterprise support that helps clients run leaner and grow with confidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="ets-services" class="section">
+      <div class="section-head" data-reveal="up">
+        <div class="eyebrow">Our Services</div>
+        <h2>Solutions Engineered for Every Stage of Growth</h2>
+      </div>
+      <div class="grid6">
+        <div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service1.jpeg" alt="Website Development"></div>
+          <div class="card-body"><span class="num">01</span><h3>Website Development</h3><p>Responsive, high-performance websites built to represent your brand with clarity and precision.</p></div>
+        </div>
+        <div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service2.jpeg" alt="Software Development"></div>
+          <div class="card-body"><span class="num">02</span><h3>Software Development</h3><p>Custom enterprise software and applications designed around your operational workflow.</p></div>
+        </div>
+       <!-- <div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service3.jpeg" alt="GPS Tracking"></div>
+          <div class="card-body"><span class="num">03</span><h3>GPS Tracking</h3><p>Real-time fleet and asset tracking systems for greater visibility and operational control.</p></div>
+        </div>-->
+        <div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service4.jpeg" alt="Packaging Solutions"></div>
+          <div class="card-body"><span class="num">03</span><h3>Packaging Solutions</h3><p>VCI and rust-preventive industrial packaging engineered for demanding storage and transit conditions.</p></div>
+        </div>
+        <div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service5.jpeg" alt="Digital Marketing"></div>
+          <div class="card-body"><span class="num">04</span><h3>Digital Marketing</h3><p>Strategy-led digital marketing that builds visibility and measurable business growth.</p></div>
+        </div>
+        <!--<div class="card" data-reveal="up">
+          <div class="img-wrap"><img src="images/service6.jpeg" alt="Business Consulting"></div>
+          <div class="card-body"><span class="num">06</span><h3>Business Consulting</h3><p>Practical consulting and enterprise planning support to guide sustainable growth.</p></div>
+        </div>-->
+      </div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section id="ets-why" class="section">
+      <div class="section-head" data-reveal="up">
+        <div class="eyebrow">Why Choose Us</div>
+        <h2>Built on Reliability, Backed by Experience</h2>
+      </div>
+      <div class="grid4">
+        <div class="box" data-reveal="up">
+          <div class="icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
+          <h4>Reliable</h4>
+          <p>Consistent delivery and dependable outcomes across every engagement.</p>
+        </div>
+        <div class="box" data-reveal="up">
+          <div class="icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></svg></div>
+          <h4>Experienced</h4>
+          <p>A skilled team spanning technology and industrial disciplines.</p>
+        </div>
+        <div class="box" data-reveal="up">
+          <div class="icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2 3 2 3 .6 3 2-1.3 2.5-3 2.5-3-1.1-3-2.5"/></svg></div>
+          <h4>Affordable</h4>
+          <p>Transparent pricing that delivers premium quality without excess cost.</p>
+        </div>
+        <div class="box" data-reveal="up">
+          <div class="icon-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 01-1 4 8.5 8.5 0 01-7.5 4.5A8.4 8.4 0 018 19l-5 1 1-5a8.4 8.4 0 01-.5-3A8.5 8.5 0 0112 3.5a8.5 8.5 0 019 8z"/></svg></div>
+          <h4>Customer Support</h4>
+          <p>Responsive support that stays with you well beyond project delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section id="ets-cta">
+      <div class="cta-bg" style="background-image:url('images/cta.jpeg');"></div>
+      <div class="cta-inner" data-reveal="up">
+        <div class="eyebrow">Get In Touch</div>
+        <h2>Let's Build Your Business Together</h2>
+        <a href="contact.html" class="btn btn-gold">Contact Us</a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer loaded via etsInclude() below -->
+  <div id="site-footer"></div>
+
+  <!-- ============================================================
+       Page-level JS: Hero slider + Lenis smooth scroll + GSAP reveal
+       ============================================================ -->
+  <script>
+  (function () {
+    // ---------- Hero Slider (unchanged logic, still fully functional) ----------
+    var slides = document.querySelectorAll('#ets-hero .slide');
+    var dotsWrap = document.querySelector('#ets-hero .dots');
+    var current = 0;
+    var timer;
+
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', function () { goTo(i); });
+      dotsWrap.appendChild(dot);
+    });
+    var dots = document.querySelectorAll('#ets-hero .dot');
+
+    function render() {
+      slides.forEach(function (s, i) { s.classList.toggle('active', i === current); });
+      dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
+    }
+
+    function goTo(i) {
+      current = (i + slides.length) % slides.length;
+      render();
+      resetTimer();
+    }
+
+    window.etsHeroNav = function (dir) { goTo(current + dir); };
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(function () { goTo(current + 1); }, 5000);
+    }
+    resetTimer();
+
+    // ---------- Smooth scroll for in-page anchors ----------
+    document.querySelectorAll('#ets-home a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        if (id.length > 1) {
+          var target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            if (window.etsLenis) {
+              window.etsLenis.scrollTo(target, { duration: 1.2 });
+            } else {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+      });
+    });
+
+    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var home = document.getElementById('ets-home');
+
+    // ---------- Lenis smooth scroll ----------
+    if (window.Lenis && !prefersReducedMotion) {
+      var lenis = new Lenis({
+        duration: 1.1,
+        easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true
+      });
+      window.etsLenis = lenis;
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      if (window.gsap && window.ScrollTrigger) {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+    }
+
+    // ---------- GSAP: hero entrance + scroll reveals ----------
+    if (window.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+      home.classList.add('js-gsap');
+
+      // Hero entrance timeline
+      var heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .to('#ets-hero .hero-logo', { opacity: 1, y: 0, duration: 0.8 }, 0.15)
+        .to('#ets-hero .hero-sub', { opacity: 1, y: 0, duration: 0.8 }, 0.3);
+
+      // Split heading into words for a staggered reveal
+      var heading = document.querySelector('[data-split-heading]');
+      if (heading && window.SplitType) {
+        var split = new SplitType(heading, { types: 'words' });
+        gsap.set(split.words, { opacity: 0, y: 40 });
+        heroTl.to(split.words, { opacity: 1, y: 0, duration: 0.9, stagger: 0.07 }, 0.45);
+      } else if (heading) {
+        heroTl.to(heading, { opacity: 1, duration: 0.6 }, 0.45);
+      }
+
+      heroTl
+        .to('#ets-hero .hero-desc', { opacity: 1, y: 0, duration: 0.8 }, 0.75)
+        .to('#ets-hero .hero-btns', { opacity: 1, y: 0, duration: 0.8 }, 0.9);
+
+      gsap.set(['#ets-hero .hero-logo', '#ets-hero .hero-sub', '#ets-hero .hero-desc', '#ets-hero .hero-btns'], { y: 20 });
+
+      // Hero parallax: background slides drift slower than the scroll
+      gsap.to('#ets-hero .slide.active img', {
+        yPercent: 10,
+        ease: 'none',
+        scrollTrigger: { trigger: '#ets-hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+      gsap.to('#ets-hero .hero-content', {
+        yPercent: -18,
+        opacity: 0.4,
+        ease: 'none',
+        scrollTrigger: { trigger: '#ets-hero', start: 'top top', end: 'bottom top', scrub: true }
+      });
+
+      // Generic reveal for every [data-reveal] element, staggered within its group
+      var groups = [
+        ['#ets-intro .intro-text', '#ets-intro .intro-img'],
+        ['#ets-whatwedo .section-head'],
+        ['#ets-whatwedo .grid3 .block'],
+        ['#ets-services .section-head'],
+        ['#ets-services .grid6 .card'],
+        ['#ets-why .section-head'],
+        ['#ets-why .grid4 .box'],
+        ['#ets-cta .cta-inner']
+      ];
+
+      groups.forEach(function (selectors) {
+        var els = document.querySelectorAll(selectors.join(','));
+        if (!els.length) return;
+        gsap.fromTo(els,
+          { opacity: 0, y: function (i, target) { return target.getAttribute('data-reveal') === 'left' || target.getAttribute('data-reveal') === 'right' ? 0 : 36; },
+            x: function (i, target) {
+              var dir = target.getAttribute('data-reveal');
+              if (dir === 'left') return -42;
+              if (dir === 'right') return 42;
+              return 0;
+            } },
+          {
+            opacity: 1, y: 0, x: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            stagger: 0.12,
+            scrollTrigger: { trigger: els[0].closest('section') || els[0], start: 'top 85%' }
+          }
+        );
+      });
+
+      // Image zoom-on-scroll for service cards and the intro image
+      gsap.utils.toArray('#ets-services .card .img-wrap img, #ets-intro .img-frame img').forEach(function (img) {
+        gsap.fromTo(img, { scale: 1.15 }, {
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: img, start: 'top 90%', end: 'top 40%', scrub: true }
+        });
+      });
+
+      ScrollTrigger.refresh();
+    } else {
+      // GSAP failed to load (offline / blocked CDN) — fall back to the
+      // lightweight IntersectionObserver reveal so content still appears.
+      var revealEls = document.querySelectorAll('#ets-home [data-reveal]');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    }
+  })();
+  </script>
+
+  <!-- ============================================================
+       etsInclude — fetch-based partial loader.
+
+       FIX (duplicate etsInclude bug): previously this file defined
+       etsInclude() twice in two separate <script> blocks, with the
+       footer call commented out in the second copy. That has been
+       consolidated into ONE function, called ONCE for each partial.
+       ============================================================ -->
+  <script>
+    function etsInclude(url, targetSelector) {
+      var etstarget = document.querySelector(targetSelector);
+      return fetch(url)
+        .then(function (res) {
+          if (!res.ok) throw new Error('Failed to load ' + url + ' (' + res.status + ')');
+          return res.text();
+        })
+        .then(function (html) {
+          etstarget.innerHTML = html;
+          // Scripts inserted via innerHTML do not execute automatically.
+          // Re-create each <script> tag so header.html / footer.html JS runs.
+          etstarget.querySelectorAll('script').forEach(function (oldScript) {
+            var newScript = document.createElement('script');
+            if (oldScript.src) {
+              newScript.src = oldScript.src;
+            } else {
+              newScript.textContent = oldScript.textContent;
+            }
+            oldScript.replaceWith(newScript);
+          });
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+          return etstarget;
+        })
+        .catch(function (err) {
+          console.error('[etsInclude]', err);
+          if (etstarget) etstarget.innerHTML = '';
+        });
+    }
+
+    etsInclude('header.html', '#site-header');
+    etsInclude('footer.html', '#site-footer');
+  </script>
+</body>
+</html>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     TOKENS
+  ============================================================ */
+  :root {
+    --ft-navy:        #0b2545;
+    --ft-navy-deep:   #071a33;
+    --ft-navy-mid:    #0f3060;
+    --ft-green:       #2e6b4e;
+    --ft-green-light: #3a8762;
+    --ft-gold:        #b6892f;
+    --ft-gold-light:  #d4a843;
+    --ft-white:       #ffffff;
+    --ft-white-80:    rgba(255,255,255,.80);
+    --ft-white-55:    rgba(255,255,255,.55);
+    --ft-white-30:    rgba(255,255,255,.30);
+    --ft-white-12:    rgba(255,255,255,.12);
+    --ft-white-08:    rgba(255,255,255,.08);
+    --ft-border:      rgba(255,255,255,.13);
+    --ft-font:        'Poppins', 'Segoe UI', Arial, sans-serif;
+    --ft-ease:        cubic-bezier(0.65, 0, 0.35, 1);
+    --ft-ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ============================================================
+     FOOTER SHELL
+  ============================================================ */
+  .ets-footer {
+    position: relative;
+    background:
+      linear-gradient(160deg, #071a33 0%, #0b2545 42%, #0d2e52 72%, #071a33 100%);
+    font-family: var(--ft-font);
+    overflow: hidden;
+  }
+
+  /* Ambient orbs — decorative only, purely CSS */
+  .ets-footer::before,
+  .ets-footer::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .ets-footer::before {
+    width: 480px;
+    height: 480px;
+    background: var(--ft-green);
+    top: -120px;
+    right: -80px;
+  }
+  .ets-footer::after {
+    width: 360px;
+    height: 360px;
+    background: var(--ft-gold);
+    bottom: 60px;
+    left: -60px;
+  }
+
+  /* Gold top-border accent line */
+  .ets-footer__accent {
+    position: relative;
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--ft-gold) 30%,
+      var(--ft-green-light) 70%,
+      transparent 100%);
+  }
+
+  /* ============================================================
+     MAIN BODY
+  ============================================================ */
+  .ets-footer__body {
+    position: relative;
+    z-index: 1;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 72px 6vw 56px;
+    display: grid;
+    grid-template-columns: 1.35fr 0.9fr 1fr 1.25fr;
+gap: 48px 36px;
+  }
+
+  /* ============================================================
+     COLUMN HEADINGS
+  ============================================================ */
+  .ets-footer__col-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin: 0 0 22px;
+    position: relative;
+    padding-bottom: 14px;
+  }
+  .ets-footer__col-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    height: 2px;
+    background: var(--ft-green-light);
+    border-radius: 2px;
+  }
+
+  /* ============================================================
+     COL 1 — BRAND
+  ============================================================ */
+  .ets-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ets-footer__logo-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .ets-footer__logo {
+    height: 52px;
+    width: auto;
+    filter: brightness(1.1);
+    transition: filter 0.3s var(--ft-ease), transform 0.3s var(--ft-ease);
+  }
+  .ets-footer__logo-wrap:hover .ets-footer__logo {
+    filter: brightness(1.3);
+    transform: scale(1.04);
+  }
+
+  .ets-footer__company-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ft-white);
+    line-height: 1.25;
+    letter-spacing: 0.3px;
+  }
+  .ets-footer__company-name span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--ft-gold);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .ets-footer__tagline {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: var(--ft-white-55);
+    margin: 0 0 28px;
+    max-width: 300px;
+  }
+
+  /* Divider */
+  .ets-footer__divider {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ft-gold), var(--ft-green-light));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+
+  /* Social icons */
+  .ets-footer__social {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ets-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    color: var(--ft-white-80);
+    text-decoration: none;
+    font-size: 16px;
+    transition:
+      background 0.3s var(--ft-ease),
+      border-color 0.3s var(--ft-ease),
+      color 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+    position: relative;
+    overflow: hidden;
+  }
+  .ets-footer__social-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--ft-green);
+    opacity: 0;
+    transition: opacity 0.3s var(--ft-ease);
+  }
+  .ets-footer__social-link:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 8px 20px rgba(46,107,78,.38);
+    border-color: var(--ft-green-light);
+    color: var(--ft-white);
+  }
+  .ets-footer__social-link:hover::before { opacity: 1; }
+  .ets-footer__social-link svg {
+    position: relative;
+    z-index: 1;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: transform 0.3s var(--ft-ease-out);
+  }
+  .ets-footer__social-link:hover svg { transform: rotate(8deg) scale(1.1); }
+
+  /* WhatsApp special color on hover */
+  .ets-footer__social-link--wa:hover { box-shadow: 0 8px 20px rgba(37,211,102,.30); }
+
+  /* ============================================================
+     COL 2 — QUICK LINKS
+  ============================================================ */
+  .ets-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ets-footer__links li { position: relative; }
+
+  .ets-footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    padding: 7px 0;
+    transition: color 0.28s var(--ft-ease), gap 0.28s var(--ft-ease);
+  }
+  .ets-footer__link::before {
+    content: "";
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--ft-gold);
+    border-radius: 2px;
+    transform: scaleX(0.4);
+    transform-origin: left;
+    transition: transform 0.3s var(--ft-ease), background 0.3s var(--ft-ease);
+    flex-shrink: 0;
+  }
+  .ets-footer__link:hover {
+    color: var(--ft-white);
+  }
+  .ets-footer__link:hover::before {
+    transform: scaleX(1);
+    background: var(--ft-green-light);
+  }
+  .ets-footer__link.is-current {
+    color: var(--ft-gold-light);
+    font-weight: 500;
+  }
+  .ets-footer__link.is-current::before {
+    transform: scaleX(1);
+    background: var(--ft-gold);
+  }
+
+  /* Sub-links (Technology Solutions, Packaging Solutions) */
+  .ets-footer__links .sub {
+    padding-left: 20px;
+  }
+  .ets-footer__links .sub .ets-footer__link {
+    font-size: 12.5px;
+    color: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link::before {
+    width: 10px;
+    background: var(--ft-white-30);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover {
+    color: var(--ft-white-80);
+  }
+  .ets-footer__links .sub .ets-footer__link:hover::before {
+    background: var(--ft-green-light);
+    transform: scaleX(1);
+  }
+
+  /* ============================================================
+     COL 3 — SERVICES
+  ============================================================ */
+  .ets-footer__services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ets-footer__service-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ft-white-55);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    transition: color 0.28s var(--ft-ease), padding-left 0.28s var(--ft-ease);
+  }
+  .ets-footer__service-item:last-child { border-bottom: none; }
+
+  .ets-footer__service-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ft-green);
+    flex-shrink: 0;
+    transition: background 0.28s var(--ft-ease), transform 0.28s var(--ft-ease-out);
+  }
+
+  .ets-footer__service-item:hover {
+    color: var(--ft-white);
+    padding-left: 4px;
+  }
+  .ets-footer__service-item:hover .ets-footer__service-dot {
+    background: var(--ft-gold);
+    transform: scale(1.5);
+  }
+
+  /* ============================================================
+     COL 4 — CONTACT
+  ============================================================ */
+  .ets-footer__contact-list {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ets-footer__contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .ets-footer__contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ft-white-08);
+    border: 1px solid var(--ft-border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.3s var(--ft-ease), border-color 0.3s var(--ft-ease);
+  }
+  .ets-footer__contact-item:hover .ets-footer__contact-icon {
+    background: rgba(46,107,78,.22);
+    border-color: var(--ft-green);
+  }
+  .ets-footer__contact-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--ft-gold);
+    flex-shrink: 0;
+  }
+
+  .ets-footer__contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .ets-footer__contact-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--ft-gold);
+    margin-bottom: 2px;
+  }
+  .ets-footer__contact-value {
+    font-size: 13px;
+    color: var(--ft-white-80);
+    line-height: 1.55;
+    text-decoration: none;
+    transition: color 0.25s var(--ft-ease);
+  }
+  a.ets-footer__contact-value:hover { color: var(--ft-white); }
+
+  /* CTA buttons */
+  .ets-footer__cta-group {
+    display: flex;
+    flex-direction: COLUMN;
+    gap: 10px;
+  }
+
+  .ets-footer__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-family: var(--ft-font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition:
+      background 0.3s var(--ft-ease),
+      transform 0.3s var(--ft-ease-out),
+      box-shadow 0.3s var(--ft-ease);
+  }
+  .ets-footer__btn:focus-visible {
+    outline: 2px solid var(--ft-gold);
+    outline-offset: 2px;
+  }
+
+  /* Primary — Get Quote */
+  .ets-footer__btn--primary {
+    background: var(--ft-green);
+    color: var(--ft-white);
+  }
+  .ets-footer__btn--primary:hover {
+    background: var(--ft-green-light);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(46,107,78,.36);
+  }
+  .ets-footer__btn--primary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Secondary — Maps */
+  .ets-footer__btn--secondary {
+    background: var(--ft-white-08);
+    color: var(--ft-white-80);
+    border: 1px solid var(--ft-border);
+    backdrop-filter: blur(8px);
+  }
+  .ets-footer__btn--secondary:hover {
+    background: var(--ft-white-12);
+    color: var(--ft-white);
+    border-color: var(--ft-white-30);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(11,37,69,.28);
+  }
+  .ets-footer__btn--secondary:active { transform: translateY(-1px) scale(.97); }
+
+  /* Ripple */
+  .ets-ft-ripple {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: rgba(255,255,255,.28);
+    transform: scale(0);
+    animation: ft-ripple 0.55s var(--ft-ease) forwards;
+  }
+  @keyframes ft-ripple {
+    to { transform: scale(1); opacity: 0; }
+  }
+
+  .ets-footer__btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     BOTTOM BAR
+  ============================================================ */
+  .ets-footer__bottom {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--ft-border);
+    background: rgba(7, 26, 51, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ets-footer__bottom-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+  }
+
+  .ets-footer__copy {
+    font-size: 12.5px;
+    color: var(--ft-white-55);
+  }
+  .ets-footer__copy strong {
+    color: var(--ft-white-80);
+    font-weight: 500;
+  }
+
+  .ets-footer__legal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ets-footer__legal-link {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    text-decoration: none;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: color 0.25s var(--ft-ease), background 0.25s var(--ft-ease);
+  }
+  .ets-footer__legal-link:hover {
+    color: var(--ft-white-80);
+    background: var(--ft-white-08);
+  }
+  .ets-footer__legal-sep {
+    color: var(--ft-white-30);
+    font-size: 11px;
+  }
+
+  .ets-footer__credit {
+    font-size: 12px;
+    color: var(--ft-white-30);
+    white-space: nowrap;
+  }
+  .ets-footer__credit span {
+    color: var(--ft-gold);
+    font-weight: 500;
+  }
+/* ============================================================
+   COL 4 — MAP
+============================================================ */
+.ets-footer__map {
+  min-width: 0;
+}
+
+.ets-footer__map-frame {
+  width: 100%;
+  height: 245px;
+  border: 0;
+  border-radius: 12px;
+  display: block;
+  margin: 0;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
+  background: rgba(255,255,255,.08);
+}
+  /* ============================================================
+     SCROLL REVEAL — initial state (JS adds .ft-visible)
+  ============================================================ */
+  .ft-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s var(--ft-ease-out),
+      transform 0.7s var(--ft-ease-out);
+  }
+  .ft-reveal.ft-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger delays */
+  .ft-reveal:nth-child(1) { transition-delay: 0.05s; }
+  .ft-reveal:nth-child(2) { transition-delay: 0.13s; }
+  .ft-reveal:nth-child(3) { transition-delay: 0.21s; }
+  .ft-reveal:nth-child(4) { transition-delay: 0.29s; }
+
+  /* ============================================================
+     RESPONSIVE
+  ============================================================ */
+
+  /* Laptop */
+  @media (max-width: 1200px) {
+    .ets-footer__body {
+      grid-template-columns: 1.2fr 1fr 1fr 1.1fr;
+      gap: 40px 32px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 860px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 32px;
+      padding: 56px 5vw 44px;
+    }
+    .ets-footer__bottom-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 540px) {
+    .ets-footer__body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 48px 6vw 36px;
+    }
+    .ets-footer__tagline { max-width: 100%; }
+    .ets-footer__cta-group { flex-direction: row; }
+    .ets-footer__btn { flex: 1; }
+    .ets-footer__credit { white-space: normal; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ft-reveal,
+    .ets-footer__link,
+    .ets-footer__social-link,
+    .ets-footer__service-item,
+    .ets-footer__btn {
+      animation: none !important;
+      transition: none !important;
+    }
+    .ft-reveal { opacity: 1; transform: none; }
+  }
+  
+</style>
+
+<!-- ================================================================
+     FOOTER MARKUP
+================================================================ -->
+<footer class="ets-footer" id="ets-footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- Gold accent line at the very top -->
+  <div class="ets-footer__accent" aria-hidden="true"></div>
+
+  <!-- Main 4-column grid -->
+  <div class="ets-footer__body">
+
+    <!-- ── COL 1 · BRAND ─────────────────────────────────────── -->
+    <div class="ets-footer__brand ft-reveal" aria-label="Company information">
+
+      <a href="index.html" class="ets-footer__logo-wrap" aria-label="Eswar Techno Solutions — Home">
+        <img src="images/logo.png" alt="Eswar Techno Solutions logo" class="ets-footer__logo">
+        <div class="ets-footer__company-name">
+          Eswar Techno Solutions
+          <span>Excellence in Tech &amp; Packaging</span>
+        </div>
+      </a>
+
+      <p class="ets-footer__tagline">
+        Delivering innovative Technology Solutions and Industrial Packaging with reliability, quality, and excellence.
+      </p>
+
+      <div class="ets-footer__divider" aria-hidden="true"></div>
+
+      <!-- Social icons -->
+      <nav class="ets-footer__social" aria-label="Social media links">
+
+        <!-- Facebook -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Facebook" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.44 21.93v-7.01H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.93h-2.33v7.01A10 10 0 0 0 22 12Z"/></svg>
+        </a>
+
+        <!-- Instagram -->
+        <a href="#" class="ets-footer__social-link" aria-label="Follow us on Instagram" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.2 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.163.46.349 1.26.403 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.46.163-1.26.349-2.43.403-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.77-1.153A4.9 4.9 0 0 1 1.567 19.28c-.163-.46-.349-1.26-.403-2.43C1.107 15.584 1.095 15.2 1.095 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43A4.9 4.9 0 0 1 2.72 2.95a4.9 4.9 0 0 1 1.77-1.153c.46-.163 1.26-.349 2.43-.403C8.416 2.175 8.8 2.163 12 2.163ZM12 0C8.74 0 8.333.015 7.053.072 5.775.13 4.905.333 4.14.63a6.9 6.9 0 0 0-2.494 1.623A6.9 6.9 0 0 0 .023 4.747C-.274 5.512-.477 6.382-.535 7.66-.592 8.94-.607 9.347-.607 12.607s.015 3.667.072 4.947c.058 1.277.261 2.147.558 2.912a6.9 6.9 0 0 0 1.623 2.494 6.9 6.9 0 0 0 2.494 1.623c.765.297 1.635.5 2.912.558C8.333 24.199 8.74 24.214 12 24.214s3.667-.015 4.947-.072c1.277-.058 2.147-.261 2.912-.558a6.9 6.9 0 0 0 2.494-1.623 6.9 6.9 0 0 0 1.623-2.494c.297-.765.5-1.635.558-2.912.057-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.058-1.277-.261-2.147-.558-2.912a6.9 6.9 0 0 0-1.623-2.494A6.9 6.9 0 0 0 19.859.63C19.094.333 18.224.13 16.947.072 15.667.015 15.26 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="#" class="ets-footer__social-link" aria-label="Connect on LinkedIn" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z"/></svg>
+        </a>
+
+        <!-- YouTube -->
+        <a href="#" class="ets-footer__social-link" aria-label="Subscribe on YouTube" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/919876543210" class="ets-footer__social-link ets-footer__social-link--wa" aria-label="Chat on WhatsApp" rel="noopener noreferrer" target="_blank">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        </a>
+
+      </nav>
+    </div><!-- /col 1 -->
+
+    <!-- ── COL 2 · QUICK LINKS ───────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Quick navigation links">
+      <h3 class="ets-footer__col-title">Quick Links</h3>
+      <ul class="ets-footer__links" role="list">
+        <li><a href="index.html"        class="ets-footer__link">Home</a></li>
+        <li><a href="about.html"        class="ets-footer__link">About Us</a></li>
+        <li><a href="serviceindex.html" class="ets-footer__link">Services</a></li>
+        <!--<li class="sub"><a href="services/techservice.html"  class="ets-footer__link">Technology Solutions</a></li>
+        <li class="sub"><a href="services/packservice.html"  class="ets-footer__link">Packaging Solutions</a></li>-->
+        <li><a href="products.html"      class="ets-footer__link">products</a></li>
+        <li><a href="careers.html"      class="ets-footer__link">Careers</a></li>
+        <li><a href="contact.html"      class="ets-footer__link">Contact</a></li>
+      </ul>
+    </div><!-- /col 2 -->
+
+    <!-- ── COL 3 · OUR SERVICES ─────────────────────────────── 
+    <div class="ft-reveal" aria-label="Our services">
+      <h3 class="ets-footer__col-title">Our Services</h3>
+      <ul class="ets-footer__services" role="list" aria-label="Service categories">
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Website Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Software Development
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            AI Solutions
+          </a>
+        </li>
+        <li>
+          <a href="services/techservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            GPS Tracking
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            VCI Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Corrugated Boxes
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Bubble Wrap
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Honeycomb Packaging
+          </a>
+        </li>
+        <li>
+          <a href="services/packservice.html" class="ets-footer__service-item">
+            <span class="ets-footer__service-dot" aria-hidden="true"></span>
+            Industrial Packaging
+          </a>
+        </li>
+      </ul>
+    </div>/col 3 -->
+
+    <!-- ── COL 4 · CONTACT ──────────────────────────────────── -->
+    <div class="ft-reveal" aria-label="Contact information">
+      <h3 class="ets-footer__col-title">Get in Touch</h3>
+
+      <ul class="ets-footer__contact-list" role="list">
+
+        <!-- Address -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Regd office</span>
+            <span class="ets-footer__contact-value">
+              39, #5th cross street <br>
+              Thilakar Avenue,<br>
+              balaih garden,<br>
+              Madipakkam chennai - 600091
+
+            </span>
+          </div>
+        </li>
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M22 22H2V20H22V22ZM12 9.17L17 4V9H22V18H2V6L7 11V6L12 9.17Z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">factory</span>
+            <span class="ets-footer__contact-value">
+              1/205, commercial plot <br>
+              kambur street,<br>
+              NH3 Maraimalai Nagar - 603209
+
+            </span>
+          </div>
+        </li>
+
+        <!-- Phone -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02L6.62 10.79z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Phone</span>
+            <a href="tel:+919003936711" class="ets-footer__contact-value">+91 9003936711</a>
+          </div>
+        </li>
+
+        <!-- Email -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Email</span>
+            <a href="mailto:info@eswartechnosolutions.com" class="ets-footer__contact-value">info@eswartechnosolutions.com</a>
+          </div>
+        </li>
+
+        <!-- Working Hours -->
+        <li class="ets-footer__contact-item">
+          <div class="ets-footer__contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          </div>
+          <div class="ets-footer__contact-text">
+            <span class="ets-footer__contact-label">Working Hours</span>
+            <span class="ets-footer__contact-value">
+              Mon – Sat: 9:00 AM – 6:00 PM<br>
+              Sunday: Closed
+            </span>
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- CTA Buttons -->
+      <div class="ets-footer__cta-group">
+        <a href="getquote.php" class="ets-footer__btn ets-footer__btn--primary" aria-label="Get a quote from Eswar Techno Solutions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+          Get a Quote
+        </a>
+        
+        <!--<a href="https://maps.google.com/?q=Eswar+Techno+Solutions+Bengaluru" class="ets-footer__btn ets-footer__btn--secondary" target="_blank" rel="noopener noreferrer" aria-label="Open location in Google Maps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          View on Maps
+        </a>-->
+      </div>
+      <div> <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26818.595928806462!2d80.16981107134995!3d12.952269566976184!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d886bd4d885%3A0x46d186ad32bb0c3e!2sEswar%20Techno%20Solutions!5e1!3m2!1sen!2sin!4v1787579774243!5m2!1sen!2sin" width="300" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+
+    </div><!-- /col 4 -->
+
+  </div><!-- /body -->
+
+  <!-- ── BOTTOM BAR ─────────────────────────────────────────── -->
+  <div class="ets-footer__bottom">
+    <div class="ets-footer__bottom-inner">
+
+      <p class="ets-footer__copy">
+        &copy; <span id="ets-year"></span> <strong>Eswar Techno Solutions.</strong>&nbsp; All Rights Reserved.
+      </p>
+
+      <nav class="ets-footer__legal" aria-label="Legal links">
+        <a href="privacy.html"  class="ets-footer__legal-link">Privacy Policy</a>
+        <span class="ets-footer__legal-sep" aria-hidden="true">·</span>
+        <a href="terms.html"    class="ets-footer__legal-link">Terms &amp; Conditions</a>
+      </nav>
+
+      <p class="ets-footer__credit">
+        Designed &amp; Built by <span>Eswar Techno Solutions</span>
+      </p>
+
+    </div>
+  </div>
+
+</footer>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. Auto-update copyright year ─────────────────────────── */
+  var yearEl = document.getElementById('ets-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ── 2. Scroll-reveal with IntersectionObserver ─────────────── */
+  var revealEls = document.querySelectorAll('.ft-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ft-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    /* Fallback: show all immediately if IO not supported */
+    revealEls.forEach(function (el) { el.classList.add('ft-visible'); });
+  }
+
+  /* ── 3. Button ripple effect ─────────────────────────────────── */
+  function attachRipple(btn) {
+    btn.addEventListener('click', function (e) {
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.8;
+      var ripple = document.createElement('span');
+      ripple.className = 'ets-ft-ripple';
+      ripple.style.width  = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left   = (e.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top    = (e.clientY - rect.top  - size / 2) + 'px';
+      btn.appendChild(ripple);
+      ripple.addEventListener('animationend', function () { ripple.remove(); });
+    });
+  }
+  document.querySelectorAll('.ets-footer__btn').forEach(attachRipple);
+
+  /* ── 4. Active page highlight in Quick Links ─────────────────── */
+  (function setActiveFooterLink() {
+    var path = window.location.pathname;
+    var page = path.substring(path.lastIndexOf('/') + 1) || 'index.html';
+    if (!page || page === '/') page = 'index.html';
+
+    document.querySelectorAll('.ets-footer__link').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      var hrefPage = href.substring(href.lastIndexOf('/') + 1);
+      if (hrefPage === page) {
+        link.classList.add('is-current');
+      }
+    });
+  })();
+
+})();
+</script>   
+</body>
+</html>
