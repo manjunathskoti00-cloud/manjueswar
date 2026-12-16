@@ -1,3 +1,6 @@
 dbconnect.php 
 php_errors.txt 
 .env 
+php_errors.log
+php_errors.txt
+dbconnect.php
